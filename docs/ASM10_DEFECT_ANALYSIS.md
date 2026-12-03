@@ -1,6 +1,6 @@
 # Assignment 10 · Phân tích defect nhóm 08
 
-Đối chiếu ngày **03/12/2026** với [Google Sheets Defect List](https://docs.google.com/spreadsheets/d/17VeFD6110NPpneF5JzfU9Wwv2ukMvzr5ERXA5gat26E/edit?usp=drive_link) và [bộ lỗi mới của Thư](../Test%20Report%20-%20Group08/23130318_TranThiMinhThu_ASM09/Assignment9_TranThiMinhThu_23130318.xlsx). Nhóm có **50 dòng báo cáo**, 10 dòng mỗi người. Tổng số defect độc lập đủ bằng chứng vẫn cần xác nhận theo trạng thái, hiện tượng và đối chứng của từng dòng.
+Đối chiếu ngày **03/12/2026** với [Google Sheets Defect List](https://docs.google.com/spreadsheets/d/17VeFD6110NPpneF5JzfU9Wwv2ukMvzr5ERXA5gat26E/edit?usp=drive_link) và [hồ sơ minh chứng của nhóm](../Test%20Report%20-%20Group08/REPORT_INDEX.md). Nhóm có **50 dòng báo cáo**, 10 dòng mỗi người. Tổng số defect độc lập đủ bằng chứng vẫn cần xác nhận theo trạng thái, hiện tượng và đối chứng của từng dòng.
 
 | Thành viên | Phạm vi | Dòng trên Sheet | High / Medium / Low trên Sheet | Trạng thái tại thời điểm đọc |
 | --- | --- | ---: | --- | --- |
@@ -12,12 +12,6 @@
 | **Tổng theo Sheet** | **F01–F15** | **50** | **13 / 30 / 7** | Thống kê dòng, gồm cả lỗi chưa đủ điều kiện xác nhận. |
 
 Khi thay đúng 10 dòng của Thư bằng bộ 03/12, tổng mức độ theo các dòng sẽ là **12 High, 31 Medium, 7 Low**. Ba mã THU-07, THU-08, THU-10 giữ nguyên nhưng nội dung thay đổi. Mục lục và ảnh trong repo phải được đối chiếu theo bộ ngày 03/12 khi bảo vệ.
-
-| Mã | Chồng lấn của bản đang trên Sheet | Hiện tượng trong bản 03/12 |
-| --- | --- | --- |
-| DDV-THU-07 | DDV-GIANG-04, checkout từ tab giỏ đang giữ số lượng cũ | Focus bàn phím sang nút ĐẶT HÀNG ở nền trong lúc panel thanh toán đang mở. |
-| DDV-THU-08 | DDV-GIANG-10, mua một dòng khi giỏ có hai dòng cùng SKU | Checkout dùng trạng thái cũ trong cùng tab khi phản hồi cập nhật số lượng chưa được UI nhận. Cần đối chiếu với DDV-GIANG-04 theo mục rủi ro. |
-| DDV-THU-10 | DDV-GIANG-03, bỏ sót tiền tiết kiệm của gói đi kèm | Hệ thống báo không có gói trả góp khi báo giá gặp lỗi tải. |
 
 ## Phân bố 50 dòng theo chức năng và nhóm lỗi
 
@@ -34,33 +28,19 @@ Bảng lấy 40 dòng của các thành viên từ Sheet và 10 dòng của Thư
 
 Các thành viên cần đối chiếu lại nhóm lỗi với bằng chứng của mình trước khi chốt. Mã phản hồi HTTP hoặc thông báo kỹ thuật chưa đủ để kết luận lỗi xác thực hay phân quyền.
 
-## Phân loại bộ F13–F15 kiểm chứng ngày 03/12
+## Trường hợp tiêu biểu theo thành viên
 
-| Defect | Chức năng | Nhóm chính | Severity | Testcase cơ sở liên quan |
-| --- | --- | --- | --- | --- |
-| DDV-THU-01 | F13 | Nghiệp vụ số tiền báo giá | Medium | DDV_F13_021 |
-| DDV-THU-02 | F13 | Tích hợp danh sách loại thẻ | Medium | DDV_F13_018 |
-| DDV-THU-03 | F13 | Quản lý trạng thái danh sách ngân hàng | Medium | DDV_F13_019 |
-| DDV-THU-04 | F13 | Tích hợp lựa chọn và báo giá | High | DDV_F13_018 |
-| DDV-THU-05 | F14 | Xử lý ngoại lệ kết nối | High | DDV_F14_026 |
-| DDV-THU-06 | F14 | Nghiệp vụ tại ngưỡng 40 triệu | Medium | DDV_F14_019 |
-| DDV-THU-07 | F14 | Quản lý focus bàn phím | Medium | DDV_F14_029 |
-| DDV-THU-08 | F15 | Tích hợp trạng thái giỏ và checkout | High | DDV_F15_028, DDV_F15_023 |
-| DDV-THU-09 | F15 | Quản lý trạng thái khi ghi thất bại | Medium | DDV_F15_023 |
-| DDV-THU-10 | F13 | Phân biệt lỗi tải và không có kết quả | Medium | DDV_F13_018 |
+Bảng ghi hiện tượng tại lượt quan sát và đề xuất cách kiểm tra giả thuyết. Trường hợp của Đức đang ở mức ứng viên.
 
-Theo nhóm chính: nghiệp vụ 2, tích hợp 3, quản lý trạng thái 3 và xử lý ngoại lệ 2. Bảng dùng một nhóm chính mỗi lỗi để tránh đếm lặp. Theo chức năng: F13 có 5, F14 có 3, F15 có 2.
-
-## Bốn lỗi tiêu biểu
-
-| Defect | Hiện tượng và ảnh hưởng đã quan sát | Giả thuyết cần đội phát triển xác nhận | Hướng xử lý và kiểm tra lại |
+| Thành viên và mã | Hiện tượng và ảnh hưởng | Giả thuyết cần kiểm tra | Hướng xử lý và kiểm tra lại |
 | --- | --- | --- | --- |
-| **DDV-THU-01** | Dòng Gốc + Lãi hiện 3.992.000 ₫ thay vì 4.373.136 ₫ trong cùng gói Home Credit. Người dùng có thể hiểu sai khoản phải hoàn trả theo dòng này. Tổng cuối chưa được kết luận sai. | Trường hiển thị có thể lấy tiền gốc thay vì tổng tiền gốc và lãi. | Bind trường theo đúng ý nghĩa báo giá. Đối chiếu gói có lãi và gói 0%, với cùng giá, kỳ hạn và tỷ lệ trả trước. |
-| **DDV-THU-05** | Sau khi kết nối trở lại, mở panel thanh toán ba lần vẫn trống. Vào checkout lại thì danh sách xuất hiện. Khách có thể không biết cách tiếp tục. | Lần lỗi có thể để dữ liệu rỗng trong phiên hiện tại và panel không yêu cầu tải lại. | Hiển thị lỗi tải và nút thử lại. Kiểm tra mạch offline → online trong cùng phiên checkout và bảo toàn phương thức đã chọn. |
-| **DDV-THU-07** | Tab tới nút ĐẶT HÀNG ở nền dù bộ chọn đang mở. Người dùng thao tác bàn phím không được giữ trong vùng đang tương tác. | Panel có thể thiếu việc chuyển focus vào khi mở và trả focus về nút mở khi đóng. | Đưa focus vào panel, giữ thứ tự Tab và Shift+Tab trong panel, trả focus khi đóng. Retest Escape và bàn phím. |
-| **DDV-THU-08** | Giỏ cho thấy 2 máy và 9.980.000 ₫, checkout hiện 1 máy và 4.990.000 ₫ trong lúc cập nhật giỏ chưa đồng bộ ở trình duyệt. Máy chủ đã lưu số lượng 2 trong lượt đối chứng. | Checkout có thể lấy ảnh chụp trạng thái trước khi cập nhật giỏ hoàn tất. | Đồng bộ giỏ trước khi chuyển bước và đọc lại dữ liệu giỏ tại checkout. Retest với cập nhật đang chờ và so với đối chứng sau khi tải xong. |
+| Đức · DDV-DUC-10 · F03 | Playwright quan sát sản phẩm so sánh đã chọn biến mất sau cập nhật ở tab khác. Kiểm tra thủ công trước đó có kết quả khác. | Hai tab có thể ghi đè danh sách từ dữ liệu cục bộ khác thời điểm. | Đối chiếu thứ tự cập nhật giữa hai tab, đồng bộ danh sách đã lưu trước khi ghi và kiểm tra lại sau reload. |
+| Giang · DDV-GIANG-07 · F06 | Sau khi gộp hai dòng cùng SKU, checkout giữ một gói dịch vụ và thấp hơn tổng giỏ 1.112.000 ₫ trong lần kiểm chứng. | Khi gộp SKU, dữ liệu có thể được nhóm theo sản phẩm mà thiếu khóa nhận diện gói dịch vụ. | Giữ liên kết từng gói với dòng đã chọn. Đối chiếu số gói và tổng tiền ở giỏ và checkout cho cùng dữ liệu. |
+| Tân · DDV-TAN-06 · F08 | Điểm nhận Trần Não đã xác nhận không còn hiển thị sau khi tải lại checkout. Khách có thể phải chọn lại. | Trạng thái điểm nhận có thể thiếu bước lưu hoặc khôi phục khi tải trang. | Khôi phục điểm đã xác nhận nếu còn hợp lệ. Nếu điểm hết khả dụng, hiển thị lý do và yêu cầu chọn lại. |
+| Hàn · DDV-HAN-02 · F10 | Báo giá máy loại 4–6 cộng 3.500.000 ₫ dù điều kiện trên popup ghi loại 1–3. Số tiền thu dự kiến có thể gây hiểu nhầm. | Phần tính trợ giá và phần hiện điều kiện có thể dùng quy tắc khác nhau. | Dùng cùng quy tắc cho giá và thông báo. Đối chiếu loại 1–3 với loại 4–6 trên cùng model. |
+| Thư · DDV-THU-01 · F13 | Dòng Gốc + Lãi hiển thị 3.992.000 ₫ trong khi giá trị đối chiếu là 4.373.136 ₫ ở cùng gói Home Credit. | Dòng báo giá có thể lấy trường tiền gốc. | Hiển thị đúng giá trị gốc cộng lãi. Kiểm tra gói có lãi và gói 0% với cùng cấu hình trả trước và kỳ hạn. |
 
-Ảnh theo mã lỗi nằm trong [minh chứng 03/12](../Test%20Report%20-%20Group08/23130318_TranThiMinhThu_ASM09/current-20261203/evidence/). Các ca chỉ quan sát báo giá và checkout nháp.
+Xem [mục lục minh chứng của cả năm thành viên](../Test%20Report%20-%20Group08/REPORT_INDEX.md) và [bảng đối chiếu các mã F13–F15](ASM10_23130318_F13_F15.md).
 
 ## Rủi ro và việc cần đối chiếu
 
