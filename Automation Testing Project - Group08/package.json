@@ -6,6 +6,7 @@
     "test": "playwright test --workers=1",
     "test:all": "playwright test --workers=1",
     "test:list": "playwright test --list",
+    "test:asm10": "node scripts/run-asm10.mjs",
     "test:report": "playwright show-report \"../Test Report - Group08/html-report\"",
     "report:summary": "node scripts/summarize-report.mjs",
     "test:f07": "playwright test tests/23130291_HoangDuyTan_TestScripts/23130291_HoangDuyTan_F07.spec.ts --project=chromium --workers=1",
