@@ -1,32 +1,28 @@
-# Group08: Kế hoạch tích hợp và chạy test
+﻿# Group08 · Kế hoạch kiểm thử tự động Assignment 10
 
-**Website:** https://didongviet.vn/  
-**Tools:** TypeScript, Playwright, Chromium  
-**Dữ liệu:** sử dụng synthetic inputs và fixture có quyền; không tạo đơn hoặc thanh toán thật trên production.
+Nhóm kiểm thử Di Động Việt trên Chromium desktop bằng Playwright Test và TypeScript. Phạm vi gồm F01–F15. Các file ASM09 kiểm chứng thêm các tình huống nâng cao và cung cấp minh chứng riêng cho các ứng viên defect.
 
-## Đã xác minh từ ZIP dev đầu vào
+## Chọn ca và dữ liệu
 
-- Có 5 folder thành viên và 15 file chức năng F01–F15.
-- Có Playwright config và package-lock; đường dẫn test theo MSSV.
-- Script TV3 F07–F09 có HTML report lịch sử riêng (đã kèm baseline).
-- `docs/merged/Group08_Merged_TestCases.xlsx` chỉ có 11 chức năng / 320 TC, chưa khớp toàn bộ source.
+Tự động hóa các luồng chính có đầu vào và kết quả kiểm tra được, cùng các biến thể âm, biên, kiểm tra dữ liệu, trạng thái hoặc ngoại lệ phù hợp từng chức năng. Mỗi chức năng ghi dữ liệu và precondition trong tab test case của Sheet chung. Chọn fixture đang còn trên website, kiểm tra giá hoặc tồn kho trước khi so sánh, và tách browser context theo thiết kế của từng spec.
 
-## Các bước còn cần bằng chứng chạy thực tế
+| Phạm vi | Kiểm tra tự động và dữ liệu chính |
+| --- | --- |
+| F01–F03 · Đức | Từ khóa sản phẩm, tiêu chí lọc và danh sách so sánh với sản phẩm đang hiển thị. |
+| F04–F06 · Giang | Màu, phiên bản và dung lượng, thao tác giỏ nháp và chuyển sang checkout. |
+| F07–F09 · Tân | Dữ liệu giao hàng tổng hợp, tìm và chọn cửa hàng, tra cứu với mã thử nghiệm phù hợp. |
+| F10–F12 · Hàn | Thiết bị và phân loại thu cũ, địa điểm/từ khóa cửa hàng, dữ liệu tổng hợp của biểu mẫu doanh nghiệp. |
+| F13–F15 · Thư | Sản phẩm hỗ trợ trả góp, giỏ dưới và trên hạn mức, giá theo biến thể và số lượng. [Kế hoạch chi tiết](../docs/ASM10_23130318_F13_F15.md). |
 
-1. Cài dependency và Chromium theo README, ghi phiên bản Node/Playwright/OS.
-2. `npm run test:list` và lưu output + số TC; kiểm tra ID không thiếu/trùng.
-3. `npm test` hoặc `scripts/run-group-suite.ps1` chạy trên website, lưu HTML, JSON, JUnit, log và thời gian.
-4. Đối chiếu từng Failed/Skipped, phân loại bug website / issue script / fixture / mạng.
-5. Rerun ít nhất một lần những ca Failed nghi flaky ở cùng cấu hình; chụp trace và lưu rerun log.
-6. Cập nhật `docs/merged` dựa trên source, **không bịa nội dung Expected cho các ca Excel chưa có**; mời thành viên TV1 bổ sung workbook hợp lệ.
-7. Tổng hợp số liệu report, review nhóm, commit artifacts với kiểm tra bảo mật.
+Dùng dữ liệu tổng hợp và fixture đã được phép sử dụng. Các luồng cần đơn thật, thanh toán thật, OTP hoặc gửi liên hệ thực tế yêu cầu môi trường thử nghiệm phù hợp. Ghi Skipped cùng lý do khi điều kiện chạy cần thiết không có.
 
-## Trạng thái báo cáo
+## Tổ chức, thực thi và minh chứng
 
-- `Integration source`: ĐÃ CÓ.
-- `Dependency install + test discovery trên môi trường nhóm`: CHƯA CÓ MINH CHỨNG (làm trên máy có npm network).
-- `Full group suite report`: CHƯA CÓ.
-- `Root-cause + rerun/flaky report`: CHƯA CÓ.
-- `Individual PPTX`: mỗi thành viên nộp riêng, không thuộc gói source nhóm.
+1. Mỗi thành viên lưu spec và helper trong `tests/MaSV_HoTen_TestScripts/` và liên kết ID testcase với tab tương ứng trong Sheet chung.
+2. Cài dependency từ `package-lock.json` rồi cài Chromium. Xem [README](../README.md#4-cài-đặt-môi-trường).
+3. Dùng `npm run test:asm10 -- all --list` để kiểm tra phạm vi. Ngày 03/12/2026 đã thu thập 460 ca chức năng và 170 kịch bản ASM09 trong 20 spec.
+4. Dùng `npm run test:asm10 -- all` trên website thực tế để tạo report tích hợp. Chọn MSSV khi cần chạy riêng. `--grep` lọc một testcase theo ID. Full suite dùng một worker và không retry.
+5. Giữ HTML, JSON, JUnit, log và metadata theo cùng mã lượt. Đối chiếu UI, ảnh và trace trước khi kết luận lỗi script, dữ liệu, môi trường hay ứng viên defect website. Thực thi lại các ca cần kiểm chứng với điều kiện được ghi rõ.
+6. Cập nhật Actual Result, Status và Evidence trên Sheet chung, cùng bước tái hiện và hồ sơ minh chứng của các defect đã xác nhận. Giữ kết quả lịch sử theo đúng phạm vi và ngày chạy của từng bộ.
 
-**Không sử dụng kết quả chạy riêng từng thành viên làm bằng chứng thay cho lần chạy group suite.**
+Xem [hướng dẫn chạy và kiểm tra báo cáo](../docs/ASM10_FULL_SUITE_GUIDE.md) và [phân loại defect nhóm](../docs/ASM10_DEFECT_ANALYSIS.md).

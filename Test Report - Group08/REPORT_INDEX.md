@@ -1,59 +1,19 @@
-# Group08 - Report & Evidence Index (Assignment 10)
+﻿# Group08 · Mục lục Test Report và Evidence
 
-> Tao tu audit local luc 2026-11-14 16:56:10. Day la muc luc, **KHONG PHAI ket qua chay test moi**.
-> **CHUA CHON REPORT CHINH THUC.** Khong dung JSON/XML/HTML/Summary khac run de tinh ty le.
+## Assignment 10
 
-## 1. Report chinh thuc cuoi ky
+`npm run test:asm10 -- all` chạy trực tiếp trên Di Động Việt và tạo report theo mã lượt tại `Automation Testing Project - Group08/test-results/asm10/<run-id>/`. Ngày 03/12/2026, lệnh `--list` nhận đủ **630 test trong 20 file** gồm 460 ca chức năng và 170 kịch bản ASM09. Xem [hướng dẫn chạy và kiểm tra báo cáo](../docs/ASM10_FULL_SUITE_GUIDE.md).
 
-- Status: **CHUA XAC NHAN / NOT SELECTED**.
-- Pham vi: **CHUA XAC NHAN** (460 Function Tests hay tat ca Tests, hoac so khac theo `test --list` hien tai).
-- Run ID / ngay gio: **CHUA XAC NHAN**.
-- JSON, JUnit, HTML, Summary phai tu CUNG 1 lan chay.
-- Neu website bi loi mang/403, can phan loai nguyen nhan, khong sua so de dep.
+Dùng `run.json` để đối chiếu phạm vi, phiên bản và thời điểm. Bảng `GroupSuite_Summary.md` được tạo khi đã có JSON, JUnit và HTML. Báo cáo nhóm lấy số liệu và tệp đính kèm từ cùng một mã lượt. Xem [Defect Analysis](../docs/ASM10_DEFECT_ANALYSIS.md) để đối chiếu tình trạng tái hiện, mức độ và nguy cơ trùng lỗi.
 
-## 2. Hien trang cac file bao cao
+## Minh chứng đã lưu
 
-| File | So test doc duoc | Timestamp / ghi chu |
-|---|---:|---|
-| `Test Report - Group08/group08-results.json` | 630 | 2026-11-14T09:24:38.426Z |
-| `Test Report - Group08/group08-junit.xml` | 630 | Chua doi chieu timestamp |
-| `Test Report - Group08/GroupSuite_Summary.md` | 460 | Ban summary hien tai |
-| `Test Report - Group08/html-report/` | - | Folder ton tai; chua doi chieu |
+| Báo cáo | Phạm vi và thời điểm |
+| --- | --- |
+| [F13](Evidence_F13/playwright-report/index.html), [F14](Evidence_F14/playwright-report/index.html), [F15](Evidence_F15/playwright-report/index.html) | 30 Passed mỗi chức năng trong các lượt riêng ngày 25/11/2026. Các báo cáo HTML này chứa ảnh nhúng. |
+| [ASM09 của Thư](23130318_TranThiMinhThu_ASM09/current-20261203/evidence/) | Ảnh từng defect trong lượt kiểm chứng 03/12/2026. Xem thêm [Defect workbook](23130318_TranThiMinhThu_ASM09/Assignment9_TranThiMinhThu_23130318.xlsx). |
+| [group08-results.json](group08-results.json) và [group08-junit.xml](group08-junit.xml) | Report lịch sử, JSON bắt đầu ngày 08/11/2026, 4 Skipped. |
+| [GroupSuite_Summary.md](GroupSuite_Summary.md) | Bảng tổng hợp lịch sử của lượt ngày 06/11/2026, 460 ca. |
+| `history/asm10-pre-final-20261114-185435-548188/` | Bản lưu cục bộ theo audit ngày 14/11, có thể không nằm trong checkout mới. |
 
-**Canh bao:** PHAT HIEN LECH SO LUONG GIUA CAC REPORT.
-
-## 3. Muc luc vi tri Report/Evidence
-
-| Thu muc | Ton tai | PNG | WEBM | Trace ZIP | Vai tro |
-|---|---|---:|---:|---:|---|
-| `Envidence - Group08` | Co | 11 | 0 | 0 | Chua phan loai theo run |
-| `Test Report - Group08` | Co | 8 | 8 | 4 | Chua phan loai theo run |
-| `playwright-report` | Co | 283 | 3 | 0 | Chua phan loai theo run |
-| `Automation Testing Project - Group08/playwright-report` | Co | 30 | 31 | 0 | Chua phan loai theo run |
-| `Automation Testing Project - Group08/Test Report - Group08` | Co | 2 | 0 | 0 | Chua phan loai theo run |
-| `Automation Testing Project - Group08/test-results` | Co | 55 | 90 | 84 | Chua phan loai theo run |
-
-Khong xoa, doi ten hay di chuyen evidence lich su. `TEST_REPORT_PENDING.md` neu co la ke hoach lich su, khong phai ket qua chay cuoi. Truoc khi nop, ghi ro link Drive cua moi defect/test case va quyen truy cap cua giao vien.
-
-## 4. Quy trinh chot report (sau khi nhom xac nhan)
-
-1. Xac dinh pham vi Function Tests hay All Tests/ASM09.
-2. Chay lai tren website thuc te neu can, ghi `Run ID`, timestamp, command, commit, browser va OS.
-3. Luu report cua MOT run trong thu muc rieng (KHONG ghi de lich su).
-4. Doi chieu JSON, JUnit XML, HTML, Summary, Pass/Fail/Skipped va thoi gian.
-5. Chot duong dan va link Drive trong `group08.txt`, cap quyen cho giang vien.
-
-Khong duoc ket luan test Failed = defect website neu chua triage script/network/fixture.
-
-## ASM10 pre-final archive (asm10-pre-final-20261114-185435-548188)
-
-**This is NOT the selected final test execution report.** Original report/evidence locations were preserved.
-- Snapshot copy (local): `Test Report - Group08/history/asm10-pre-final-20261114-185435-548188/`
-- Backup outside repo: `finalize-20261114-185435-548188` (in sibling `_Group08_local_backups`)
-- Existing JSON total: **630**; JUnit total: **630**; Markdown Summary total: **460**.
-- JSON start timestamp: **2026-11-14T11:54:27.392Z**.
-- Coherence: **MISMATCH or incomplete files; DO NOT present as one run**.
-- Official scope chosen for the FUTURE run: **all tests, including ASM09**; `npm run test:list` discovery = **630 tests in 20 files**.
-- **Final run: NOT SELECTED / NOT EXECUTED BY THIS SCRIPT.**
-- Reports retained: `Test Report - Group08/`, `playwright-report/`, `Automation Testing Project - Group08/playwright-report/`, member evidence folders.
-- Open this index and `docs/ASM10_FULL_SUITE_GUIDE.md` before demoing old artifacts.
+Các bộ kết quả lịch sử thuộc những phạm vi và thời điểm khác nhau. Dùng báo cáo thư mục theo mã lượt mới để nộp kết quả full suite.

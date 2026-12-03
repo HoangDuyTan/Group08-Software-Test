@@ -3,7 +3,7 @@
 **Website kiểm thử:** https://didongviet.vn/  
 **GitHub:** https://github.com/HoangDuyTan/Group08-Software-Test  
 **Công nghệ:** Playwright Test, TypeScript, Chromium  
-**Automation Test Plan:** `Automation Testing Project - Group08/Group08_AutomationPlan.md` (giữ nguyên tên và nội dung hiện tại).
+**Automation Test Plan:** [Kế hoạch nhóm](Automation%20Testing%20Project%20-%20Group08/Group08_AutomationPlan.md).
 
 ## 1. Tổng quan dự án
 
@@ -33,7 +33,8 @@ Group08-Software-Test/
 │   ├── package.json / package-lock.json
 │   ├── playwright.config.ts
 │   ├── playwright.asm09.config.ts
-│   ├── Group08_AutomationPlan.md    # Giữ nguyên
+│   ├── playwright.asm10.config.ts
+│   ├── Group08_AutomationPlan.md    # Kế hoạch kiểm thử tự động
 │   ├── tests/                        # Scripts và helper theo thành viên
 │   ├── scripts/                      # Công cụ chạy suite và xuất report
 │   └── test-data/                    # Hướng dẫn dữ liệu kiểm thử
@@ -55,55 +56,58 @@ npx playwright install chromium
 npm run test:list
 ```
 
-Nếu đang ở thư mục gốc repository, chạy `npm` ngay tại đó sẽ báo `ENOENT` vì không có `package.json` ở root.
+Nếu PowerShell chặn `npm.ps1` hoặc `npx.ps1`, dùng `npm.cmd` hoặc `npx.cmd` cho các lệnh bên dưới. File `package.json` nằm trong thư mục dự án Playwright.
 
-## 5. Chạy Automation Tests
+## 5. Chạy Assignment 10
+
+Chạy từ thư mục `Automation Testing Project - Group08`. Thêm `--list` để xem phạm vi trước khi thực thi.
 
 ```powershell
-# Chỉ liệt kê test, chưa truy cập website
-npm run test:list
+# Kiểm tra danh sách toàn bộ suite
+npm run test:asm10 -- all --list
 
-# Các chức năng của Hoàng Duy Tân
-npm run test:f07
-npm run test:f08
-npm run test:f09
+# Full suite nhóm gồm F01–F15 và các file ASM09
+npm run test:asm10 -- all
 
-# Chạy toàn bộ tests theo Playwright configuration
-npm test
-
-# Script chạy nhóm, lưu log và metadata
-.\scripts\run-group-suite.ps1
+# Riêng 15 chức năng
+npm run test:asm10 -- functions
 ```
+
+| Phần chạy | Lệnh |
+|---|---|
+| Phạm Minh Đức | `npm run test:asm10 -- 23130067` |
+| Nguyễn Trường Giang | `npm run test:asm10 -- 23130082` |
+| Nguyễn Văn Anh Hàn | `npm run test:asm10 -- 23130087` |
+| Hoàng Duy Tân | `npm run test:asm10 -- 23130291` |
+| Trần Thị Minh Thư | `npm run test:asm10 -- 23130318` |
+
+Mỗi lệnh theo MSSV chạy cả spec chức năng và ASM09 của thành viên tương ứng. Khi chuẩn bị demo chỉ một chức năng của Thư, dùng `npm run test:f13`, `npm run test:f14` hoặc `npm run test:f15`.
 
 Chạy một test case cụ thể:
 
 ```powershell
-npx playwright test --grep "DDV_F08_014" --project=chromium --workers=1
+npm run test:asm10 -- 23130291 --grep "DDV_F08_014"
 ```
-
-Với thành viên khác, chọn đúng file `.spec.ts` từ thư mục của họ dưới `tests/` hoặc dùng `npx playwright test "tests/<ten-thu-muc>/<ten-file>.spec.ts" --project=chromium --workers=1`.
 
 **An toàn dữ liệu:** Dùng dữ liệu giả lập và fixture được phép sử dụng. Không tự đặt đơn, thanh toán hoặc sử dụng dữ liệu thật của khách hàng trên production. Khi không có fixture hợp lệ, ghi đúng trạng thái Skipped/Blocked.
 
 ## 6. Test Execution Report và Evidence
 
-`playwright.config.ts` có cấu hình Chromium, screenshot, video, trace và các reporter HTML/JSON/JUnit. Vị trí báo cáo theo cấu hình hiện có:
+Lệnh Assignment 10 tạo một thư mục `test-results/asm10/<run-id>/` bên trong dự án Playwright. Đường dẫn cụ thể in ngay khi bắt đầu. Mỗi thư mục tương ứng một lượt chạy.
 
 | Loại minh chứng | Đường dẫn |
 |---|---|
-| HTML Report | `Test Report - Group08/html-report/index.html` |
-| JSON Result | `Test Report - Group08/group08-results.json` |
-| JUnit XML | `Test Report - Group08/group08-junit.xml` |
-| Test Summary | `Test Report - Group08/GroupSuite_Summary.md` |
-| Failed Test / Analysis | `Test Report - Group08/Defect_Log.md` |
-| Minh chứng lịch sử (ảnh/video/trace/log) | `Envidence - Group08/`, `Test Report - Group08/`, các report cá nhân |
+| HTML Report | `html-report/index.html` |
+| JSON Result / JUnit XML | `group08-results.json` / `group08-junit.xml` |
+| Test Execution Report | `GroupSuite_Summary.md` |
+| Console và thông tin lượt chạy | `run.log` / `run.json` |
+| Ảnh, trace, video khi lỗi | `artifacts/` và đính kèm trong HTML |
 
 ```powershell
-npm run report:summary
-npm run test:report
+npx playwright show-report "test-results/asm10/<run-id>/html-report"
 ```
 
-**Lưu ý tính chính xác:** Tổng số test, Passed, Failed, Skipped và thời gian thực thi phải lấy từ **cùng một lần chạy**. Report lịch sử khác ngày hoặc khác config phải ghi rõ nguồn. Khi Fail, xem assertion, screenshot, trace, video và log trước khi phân loại thành lỗi website, lỗi script, lỗi môi trường hay thiếu fixture. File README này không tự tạo kết quả chạy mới.
+Trước khi nộp, lấy số tổng, Passed, Failed, Skipped và thời gian từ cùng một mã chạy. Khi Fail, mở assertion, ảnh, trace và log trước khi phân loại thành lỗi website, lỗi script, lỗi môi trường hay thiếu fixture. Xem [mục lục report](Test%20Report%20-%20Group08/REPORT_INDEX.md) để phân biệt báo cáo mới và lịch sử.
 
 ## 7. Tài liệu chung và Defect List
 
@@ -112,12 +116,14 @@ File `group08.txt` chứa các liên kết yêu cầu trong đề: GitHub, Googl
 - Mỗi thành viên cập nhật phần được giao trực tiếp trên tài liệu chung.
 - Defect cần có bước tái hiện, dữ liệu đầu vào, Expected/Actual, Severity và evidence thực tế.
 - Giữ nguyên toàn bộ screenshot, video, trace, log và report cũ phục vụ đối chiếu.
-- Giữ nguyên `Group08_AutomationPlan.md` theo quyết định của nhóm.
+- Phần của Thư có [phân tích F13–F15, test scenarios và automation plan](docs/ASM10_23130318_F13_F15.md). Xem [phân tích defect nhóm](docs/ASM10_DEFECT_ANALYSIS.md) và trạng thái đối chiếu với Sheet chung.
+
+Đối chiếu Sheet ngày 03/12/2026 cho thấy 460 ca chức năng đã có ID. Các tab F07–F09 có cột Actual Result và Evidence riêng. Những tab khác cần đối chiếu ghi chú và report để hoàn thiện hai trường này. Khi cập nhật lên Sheet, mỗi thành viên dùng kết quả ngày chạy và minh chứng của chính testcase.
 
 ## 8. GitHub Workflow, Demo và bàn giao
 
-Mỗi thành viên làm việc trên branch riêng, tự commit, push và tạo Pull Request; nhóm tích hợp vào nhánh chung. Commit History và PR là bằng chứng đóng góp, không cần tạo lại nếu đã có.
+Mỗi thành viên làm việc trên branch riêng, tự commit, push và tạo Pull Request. Nhánh `dev` đã tích hợp công việc của cả năm thành viên, thể hiện qua PR của [Đức #40](https://github.com/HoangDuyTan/Group08-Software-Test/pull/40), [Giang #35](https://github.com/HoangDuyTan/Group08-Software-Test/pull/35), [Tân #39](https://github.com/HoangDuyTan/Group08-Software-Test/pull/39), [Hàn #41](https://github.com/HoangDuyTan/Group08-Software-Test/pull/41) và [Thư #43](https://github.com/HoangDuyTan/Group08-Software-Test/pull/43).
 
-Trước khi bảo vệ: kiểm tra `npm run test:list`, chạy bộ test cuối được nhóm thống nhất, gắn đúng report/evidence lên Drive, bảo đảm cô có quyền xem tài liệu và luyện demo 10 test case tiêu biểu cùng 10 defect của mỗi thành viên.
+Trước khi bảo vệ, đối chiếu phạm vi full suite, gắn report và minh chứng lên Drive, đồng thời bảo đảm giảng viên có quyền xem tài liệu và repository. Mỗi thành viên cần giải thích được phần script của mình và tái hiện ít nhất một defect.
 
 Bản README trước khi cập nhật được giữ trong `docs/history/` và bản backup bên ngoài repository.

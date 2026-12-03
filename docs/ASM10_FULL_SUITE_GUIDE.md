@@ -1,43 +1,27 @@
-# Group08 - All-Suite Guide (Assignment 10)
+﻿# Assignment 10 · Chạy bộ kiểm thử tích hợp
 
-> Repository preparation performed: 2026-11-14 18:54:41.
-> NO TEST RUN WAS EXECUTED by the organizer; NO FINAL REPORT WAS SELECTED.
+Bộ Playwright của nhóm có các thư mục `MaSV_HoTen_TestScripts` cho cả năm thành viên. Tại ngày 03/12/2026, Playwright thu thập 630 test trong 20 file. Phạm vi gồm 460 ca chức năng F01–F15 và 170 kịch bản ASM09.
 
-## Test scope confirmed by the team
-
-- All tests in `Automation Testing Project - Group08/tests/`, including F01-F15 and ASM09 defect-hunting scripts.
-- Playwright discovery (`npm run test:list`): **630 tests / 20 files** (read-only discovery; may change with code).
-- Do not describe the earlier 460 Function-only report as the final all-suite result.
-- Keep `Group08_AutomationPlan.md` unchanged.
-
-## Run from the NPM project (not the Git repository root)
+## Cài đặt và chạy
 
 ```powershell
 cd 'Automation Testing Project - Group08'
-npm ci                      # only if dependencies are not installed
+npm ci
 npx playwright install chromium
-npm run test:list
-npm run test:all             # executes Function tests AND ASM09; may take time
-npm run report:summary      # only AFTER the test run; it overwrites summary files
-npm run test:report
+npm run test:asm10 -- all --list
+npm run test:asm10 -- all
 ```
 
-**WARNING:** `playwright.config.ts` currently writes HTML/JSON/XML to fixed paths under `../Test Report - Group08/` and may overwrite them on each run. Before a new run, back up those outputs and preserve its run-specific log/time. After running, archive the NEW matching HTML, JSON, XML and Summary together with a run ID. Never combine reports from different runs.
+Dùng `functions` để chạy 15 spec chức năng hoặc dùng MSSV để chạy cả chức năng và ASM09 của một thành viên. Xem [các lệnh theo MSSV](../README.md#5-chạy-assignment-10). Lượt chạy dùng một worker và không retry. Suite chạy trực tiếp trên Di Động Việt nên thời gian phụ thuộc phản hồi của website, dữ liệu và điều kiện của từng ca.
 
-## Report source-of-truth
+## Đọc kết quả
 
-- `Test Report - Group08/REPORT_INDEX.md`: report index (the final report is NOT selected yet).
-- `Test Report - Group08/history/asm10-pre-final-20261114-185435-548188/`: copy of files that existed BEFORE reorganizing (local archived copies ignored by Git; original paths remain available).
-- Report counts observed BEFORE organizer: JSON 630; XML 630; Summary 460.
-- Consistency: MISMATCH or incomplete files; DO NOT present as one run.
-- Historical report (`TEST_REPORT_PENDING.md`) is historical planning text, not an accurate status of today's final suite.
-- Defects are validated separately; a failed automation test is not automatically a unique verified defect.
+Đường dẫn `test-results/asm10/<run-id>/` in ra khi bắt đầu. `run.json` ghi phạm vi, phiên bản Git, dấu hiệu thay đổi cục bộ, thời gian và mã thoát. Khi Playwright hoàn tất, script kiểm tra tổng JSON và JUnit rồi tạo `GroupSuite_Summary.md`. Mở `html-report/index.html` để đi từ testcase tới log, ảnh và trace đính kèm. Một số script ASM09 của thành viên còn xuất ảnh riêng tại thư mục minh chứng của họ.
 
-## Required submission checks
+- [Mục lục Report và Evidence](../Test%20Report%20-%20Group08/REPORT_INDEX.md) ghi nguồn của từng bộ kết quả.
+- Khi Fail hoặc Skipped, đối chiếu assertion, log, ảnh và điều kiện của ca. Các nhóm nguyên nhân trong báo cáo tự động là phân loại sơ bộ. Ca ASM09 Passed có thể xác nhận rằng hiện tượng lỗi mô tả trong test đã tái hiện.
+- Khi tải lên Drive chung, giữ cả `html-report/` cùng file JSON, JUnit, log, metadata và bảng tổng hợp của một mã chạy. Các ca đính kèm ảnh, video và trace cần thư mục `html-report/data/` đi kèm.
 
-1. README and `group08.txt` have all accurate links (no `CHUA_CAP_NHAT`).
-2. All 5 member test folders have `_TestScripts` suffix.
-3. Full-suite report has one run ID and internally consistent JSON/XML/HTML/Summary.
-4. A member's 10 defect evidence folders are accessible by the teacher.
-5. Git change review, commit, push and PR by each member; no automatic commits.
-6. Google Sheets/Slides/Drive are updated online; the `.xlsx` copies alone are not the final shared docs.
+## Tài liệu nộp
+
+Function Analysis, Test Scenarios và Test Cases, Task Assignment & Progress, cùng `Group08_Defects` dùng các Sheet chung được dẫn trong [group08.txt](../group08.txt). Mỗi thành viên cập nhật phần mình và đối chiếu trạng thái với bằng chứng. Chốt link Drive minh chứng và quyền truy cập của giảng viên trên tài liệu nhóm trước khi nộp. Người phụ trách từng phần ghi commit và Pull Request trên branch của mình.
