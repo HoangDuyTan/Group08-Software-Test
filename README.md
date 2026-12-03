@@ -116,7 +116,8 @@ File `group08.txt` chứa các liên kết yêu cầu trong đề: GitHub, Googl
 - Mỗi thành viên cập nhật phần được giao trực tiếp trên tài liệu chung.
 - Defect cần có bước tái hiện, dữ liệu đầu vào, Expected/Actual, Severity và evidence thực tế.
 - Giữ nguyên toàn bộ screenshot, video, trace, log và report cũ phục vụ đối chiếu.
-- Phần của Thư có [phân tích F13–F15, test scenarios và automation plan](docs/ASM10_23130318_F13_F15.md). Xem [phân tích defect nhóm](docs/ASM10_DEFECT_ANALYSIS.md) và trạng thái đối chiếu với Sheet chung.
+- [Phân tích và thiết kế kiểm thử của nhóm](docs/ASM10_FUNCTION_ANALYSIS.md) bao phủ F01–F15, kèm tình huống đại diện và phân bổ bộ chạy cho cả năm thành viên.
+- [Phân tích defect nhóm](docs/ASM10_DEFECT_ANALYSIS.md) trình bày trạng thái đối chiếu với Sheet chung. Phần F13–F15 có [tài liệu chi tiết và minh chứng của Thư](docs/ASM10_23130318_F13_F15.md).
 
 Đối chiếu Sheet ngày 03/12/2026 cho thấy 460 ca chức năng đã có ID. Các tab F07–F09 có cột Actual Result và Evidence riêng. Những tab khác cần đối chiếu ghi chú và report để hoàn thiện hai trường này. Khi cập nhật lên Sheet, mỗi thành viên dùng kết quả ngày chạy và minh chứng của chính testcase.
 
