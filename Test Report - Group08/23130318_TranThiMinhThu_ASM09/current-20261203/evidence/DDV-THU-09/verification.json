@@ -1,0 +1,168 @@
+{
+  "id": "DDV-THU-09",
+  "title": "[DDV-THU-09] F15 – Cập nhật số lượng thất bại phải có hoàn tác, phản hồi hoặc lưu lại sau nối mạng",
+  "startTime": "2026-12-02T23:21:44.182Z",
+  "durationMs": 18059,
+  "status": "failed",
+  "relatedTestcase": "DDV_F15_023",
+  "scope": "Mở rộng cập nhật tổng/tiết kiệm ở điều kiện mất kết nối; thao tác ghi thất bại.",
+  "errors": [
+    "Error: Không được hiển thị cập nhật như đã lưu rồi âm thầm mất thay đổi; cần rollback, đồng bộ lại hoặc cảnh báo\n\nexpect(received).toBeTruthy()\n\nReceived: false\n\n  670 |     const warned = feedback.some(text => /mất (?:mạng|kết nối)|không có kết nối|thất bại|chưa lưu|đang chờ|không thể cập nhật|thử lại|offline|network/i.test(text));\n  671 |     expect(offlineQuantity === 1 || persisted === 2 || warned,\n> 672 |       'Không được hiển thị cập nhật như đã lưu rồi âm thầm mất thay đổi; cần rollback, đồng bộ lại hoặc cảnh báo').toBeTruthy();\n      |                                                                                                                    ^\n  673 |   } finally {\n  674 |     await context.setOffline(false);\n  675 |     await page.evaluate(() => {\n    at C:\\Group08-Software-Test\\Automation Testing Project - Group08\\tests\\23130318_TranThiMinhThu_TestScripts\\23130318_TranThiMinhThu_ASM09.spec.ts:672:116"
+  ],
+  "observations": [
+    {
+      "name": "DDV-THU-09-initial-online.json",
+      "data": {
+        "state": {
+          "url": "https://didongviet.vn/cart",
+          "main": "Giỏ hàng của bạn\nChọn tất cả (1)\nXoá tất cả\nSamsung Galaxy A07 5G 128GB Chính Hãng\nXanh Lá Cây\n4.990.000 đ\n5.090.000 đ\n−\n1\n+\n0 Quà tặng\n4.990.000 đ\nTiết kiệm\n100.000 đ\nTrả góp 0%\nMUA NGAY (1)",
+          "quantities": [
+            "1"
+          ],
+          "checked": [
+            true,
+            true
+          ],
+          "notices": [
+            "Chọn chuẩn quá!",
+            "Giỏ hàng | Di Động Việt"
+          ]
+        },
+        "totals": {
+          "total": 4990000,
+          "saving": 100000
+        }
+      }
+    },
+    {
+      "name": "DDV-THU-09-failed-write-offline.json",
+      "data": {
+        "failure": {
+          "url": "https://didongviet.vn/api/fe/carts/items/quantity",
+          "method": "PUT",
+          "error": "net::ERR_INTERNET_DISCONNECTED"
+        },
+        "offlineQuantity": 2,
+        "feedback": [
+          "Chọn chuẩn quá!",
+          "Sản phẩm đã được thêm vào giỏ",
+          "Đang nghĩ",
+          "Ngoài giờ trực rồi, cứ để lại lời nhắn nha!"
+        ],
+        "state": {
+          "url": "https://didongviet.vn/cart",
+          "main": "Giỏ hàng của bạn\nChọn tất cả (1)\nXoá tất cả\nSamsung Galaxy A07 5G 128GB Chính Hãng\nXanh Lá Cây\n4.990.000 đ\n5.090.000 đ\n−\n2\n+\n0 Quà tặng\n9.980.000 đ\nTiết kiệm\n200.000 đ\nTrả góp 0%\nMUA NGAY (1)",
+          "quantities": [
+            "2"
+          ],
+          "checked": [
+            true,
+            true
+          ],
+          "notices": [
+            "Ngoài giờ trực rồi, cứ để lại lời nhắn nha!",
+            "Giỏ hàng | Di Động Việt"
+          ]
+        },
+        "totals": {
+          "total": 9980000,
+          "saving": 200000
+        }
+      }
+    },
+    {
+      "name": "DDV-THU-09-online-again.json",
+      "data": {
+        "feedback": [
+          "Chọn chuẩn quá!",
+          "Sản phẩm đã được thêm vào giỏ",
+          "Đang nghĩ",
+          "Ngoài giờ trực rồi, cứ để lại lời nhắn nha!"
+        ],
+        "state": {
+          "url": "https://didongviet.vn/cart",
+          "main": "Giỏ hàng của bạn\nChọn tất cả (1)\nXoá tất cả\nSamsung Galaxy A07 5G 128GB Chính Hãng\nXanh Lá Cây\n4.990.000 đ\n5.090.000 đ\n−\n2\n+\n0 Quà tặng\n9.980.000 đ\nTiết kiệm\n200.000 đ\nTrả góp 0%\nMUA NGAY (1)",
+          "quantities": [
+            "2"
+          ],
+          "checked": [
+            true,
+            true
+          ],
+          "notices": [
+            "Ngoài giờ trực rồi, cứ để lại lời nhắn nha!",
+            "Giỏ hàng | Di Động Việt"
+          ]
+        },
+        "totals": {
+          "total": 9980000,
+          "saving": 200000
+        }
+      }
+    },
+    {
+      "name": "DDV-THU-09-server-after-reload.json",
+      "data": {
+        "failure": {
+          "url": "https://didongviet.vn/api/fe/carts/items/quantity",
+          "method": "PUT",
+          "error": "net::ERR_INTERNET_DISCONNECTED"
+        },
+        "initial": {
+          "state": {
+            "url": "https://didongviet.vn/cart",
+            "main": "Giỏ hàng của bạn\nChọn tất cả (1)\nXoá tất cả\nSamsung Galaxy A07 5G 128GB Chính Hãng\nXanh Lá Cây\n4.990.000 đ\n5.090.000 đ\n−\n1\n+\n0 Quà tặng\n4.990.000 đ\nTiết kiệm\n100.000 đ\nTrả góp 0%\nMUA NGAY (1)",
+            "quantities": [
+              "1"
+            ],
+            "checked": [
+              true,
+              true
+            ],
+            "notices": [
+              "Chọn chuẩn quá!",
+              "Giỏ hàng | Di Động Việt"
+            ]
+          },
+          "totals": {
+            "total": 4990000,
+            "saving": 100000
+          }
+        },
+        "offlineQuantity": 2,
+        "persisted": 1,
+        "feedback": [
+          "Chọn chuẩn quá!",
+          "Sản phẩm đã được thêm vào giỏ",
+          "Đang nghĩ",
+          "Ngoài giờ trực rồi, cứ để lại lời nhắn nha!"
+        ],
+        "state": {
+          "url": "https://didongviet.vn/cart",
+          "main": "Giỏ hàng của bạn\nChọn tất cả (1)\nXoá tất cả\nSamsung Galaxy A07 5G 128GB Chính Hãng\nXanh Lá Cây\n4.990.000 đ\n5.090.000 đ\n−\n1\n+\n0 Quà tặng\n4.990.000 đ\nTiết kiệm\n100.000 đ\nTrả góp 0%\nMUA NGAY (1)",
+          "quantities": [
+            "1"
+          ],
+          "checked": [
+            true,
+            true
+          ],
+          "notices": [
+            ""
+          ]
+        },
+        "totals": {
+          "total": 4990000,
+          "saving": 100000
+        }
+      }
+    },
+    {
+      "name": "final-observation.json",
+      "data": {
+        "url": "https://didongviet.vn/cart",
+        "text": "Z Fold8 ưu đãi giá sốc\nCửa hàng\nMở cửa 8:00 - 21:30\nTra cứu đơn hàng\nDanh mục\n1800.6018\n1\nGiỏ hàng\nĐăng nhập\nĐiện thoại\nTablet\nMacbook\nHệ sinh thái Apple\nMáy cũ\nGia dụng Bear\nThiết bị công nghệ\nĐồng hồ\nÂm thanh\nPhụ kiện\nThu cũ đổi mới\nGiỏ hàng của bạn\nChọn tất cả (1)\nXoá tất cả\nSamsung Galaxy A07 5G 128GB Chính Hãng\nXanh Lá Cây\n4.990.000 đ\n5.090.000 đ\n−\n1\n+\n0 Quà tặng\n4.990.000 đ\nTiết kiệm\n100.000 đ\nTrả góp 0%\nMUA NGAY (1)\n\nVề chúng tôi\n\nGiới thiệu về công ty\nLiên hệ hợp tác kinh doanh (B2B)\nƯu đãi dành cho giáo dục\nDanh sách cửa hàng\nTuyển dụng mới nhất\nHướng dẫn mua hàng online\nHướng dẫn mua hàng trả góp\nHướng dẫn thanh toán VNPay\n\nChính sách\n\nChính sách bảo hành\nChính sách bán hàng\nChính sách bảo mật\nChính sách mua hàng trả góp\nChính sách hoàn thuế\nChính sách D-Member\nChính sách giao hàng\nTrung tâm bảo hành Apple tại Việt Nam\n\nTổng đài hỗ trợ\n\nMua ngay\n1800.6018\n(07:30 – 21:30)\nBảo hành tại Di Động Việt\n1800.6729\n(08:00 – 21:00)\nGóp ý\n1800.6306\n(08:00 – 21:30)\n\nPhương thức thanh toán\n\nKết nối với Di Động Việt\n\nĐối tác của Di Động Việt\n\nTải ứng dụng nhận nhiều ưu đãi\n\nCông Ty Cổ phần Công Nghệ Di Động Việt - 77 Trần Quang Khải, P. Tân Định, TP. Hồ Chí Minh. Mã số doanh nghiệp: 0312193244, nơi cấp: Sở Tài chính thành phố Hồ Chí Minh.\n\nMST: 0312193244. Đại diện theo pháp luật: Nguyễn Ngọc Đạt - Điện thoại: 1800.6018 (miễn phí) - Email: lienhe@didongviet.vn - Bản quyền thuộc về Di Động Việt."
+      }
+    }
+  ]
+}

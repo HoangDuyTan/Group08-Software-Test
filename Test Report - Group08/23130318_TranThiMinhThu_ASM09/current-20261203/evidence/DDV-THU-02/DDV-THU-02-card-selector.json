@@ -1,0 +1,151 @@
+{
+  "status": 200,
+  "bank": {
+    "id": "ITA_0000014",
+    "bankCode": "BFTVVNVX",
+    "bankName": "VietBank",
+    "cards": [
+      {
+        "type": "JC",
+        "name": "JCB",
+        "description": "JCB Card",
+        "times": [
+          {
+            "time": 3,
+            "fee_amount": 109270,
+            "monthly_amount": 1699757
+          },
+          {
+            "time": 6,
+            "fee_amount": 184815,
+            "monthly_amount": 862469
+          },
+          {
+            "time": 9,
+            "fee_amount": 245760,
+            "monthly_amount": 581751
+          },
+          {
+            "time": 12,
+            "fee_amount": 348646,
+            "monthly_amount": 444887
+          }
+        ]
+      },
+      {
+        "type": "AE",
+        "name": "American Express",
+        "description": "American Express Credit Card",
+        "times": [
+          {
+            "time": 3,
+            "fee_amount": 109843,
+            "monthly_amount": 1699948
+          },
+          {
+            "time": 6,
+            "fee_amount": 185798,
+            "monthly_amount": 862633
+          },
+          {
+            "time": 9,
+            "fee_amount": 247083,
+            "monthly_amount": 581898
+          },
+          {
+            "time": 12,
+            "fee_amount": 350560,
+            "monthly_amount": 445047
+          }
+        ]
+      },
+      {
+        "type": "VC",
+        "name": "Visa",
+        "description": "Visa Card",
+        "times": [
+          {
+            "time": 3,
+            "fee_amount": 109270,
+            "monthly_amount": 1699757
+          },
+          {
+            "time": 6,
+            "fee_amount": 184815,
+            "monthly_amount": 862469
+          },
+          {
+            "time": 9,
+            "fee_amount": 245760,
+            "monthly_amount": 581751
+          },
+          {
+            "time": 12,
+            "fee_amount": 348646,
+            "monthly_amount": 444887
+          }
+        ]
+      },
+      {
+        "type": "MC",
+        "name": "Mastercard",
+        "description": "Mastercard",
+        "times": [
+          {
+            "time": 3,
+            "fee_amount": 109270,
+            "monthly_amount": 1699757
+          },
+          {
+            "time": 6,
+            "fee_amount": 184815,
+            "monthly_amount": 862469
+          },
+          {
+            "time": 9,
+            "fee_amount": 245760,
+            "monthly_amount": 581751
+          },
+          {
+            "time": 12,
+            "fee_amount": 348646,
+            "monthly_amount": 444887
+          }
+        ]
+      }
+    ],
+    "isInstallmentZeroPercent": false
+  },
+  "amex": {
+    "type": "AE",
+    "name": "American Express",
+    "description": "American Express Credit Card",
+    "times": [
+      {
+        "time": 3,
+        "fee_amount": 109843,
+        "monthly_amount": 1699948
+      },
+      {
+        "time": 6,
+        "fee_amount": 185798,
+        "monthly_amount": 862633
+      },
+      {
+        "time": 9,
+        "fee_amount": 247083,
+        "monthly_amount": 581898
+      },
+      {
+        "time": 12,
+        "fee_amount": 350560,
+        "monthly_amount": 445047
+      }
+    ]
+  },
+  "shownNames": [
+    "Visa",
+    "Mastercard",
+    "JCB"
+  ]
+}

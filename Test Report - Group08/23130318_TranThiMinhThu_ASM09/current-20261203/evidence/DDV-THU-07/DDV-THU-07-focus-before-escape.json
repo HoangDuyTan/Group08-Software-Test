@@ -1,0 +1,46 @@
+{
+  "focusRecords": [
+    {
+      "step": "opened",
+      "tag": "BUTTON",
+      "id": "payment-change-btn",
+      "text": "Chuyển khoản ngân hàngThay đổi",
+      "inside": false
+    },
+    {
+      "step": "Tab 1",
+      "tag": "BUTTON",
+      "id": "voucher-trigger-btn",
+      "text": "Chọn mã ưu đãi",
+      "inside": false
+    },
+    {
+      "step": "Tab 2",
+      "tag": "A",
+      "id": "",
+      "text": "Điều khoản sử dụng",
+      "inside": false
+    },
+    {
+      "step": "Tab 3",
+      "tag": "A",
+      "id": "",
+      "text": "Chính sách xử lý dữ liệu cá nhân",
+      "inside": false
+    },
+    {
+      "step": "Tab 4",
+      "tag": "BUTTON",
+      "id": "",
+      "text": "0 Quà tặng",
+      "inside": false
+    },
+    {
+      "step": "Tab 5",
+      "tag": "BUTTON",
+      "id": "",
+      "text": "ĐẶT HÀNG (1)",
+      "inside": false
+    }
+  ]
+}

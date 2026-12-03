@@ -1,0 +1,45 @@
+{
+  "mutation": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "statusCode": "SUCCESS",
+      "data": {
+        "success": true
+      },
+      "message": "Thành công"
+    },
+    "input": {
+      "itemId": 288841,
+      "quantity": 2
+    }
+  },
+  "pendingCart": {
+    "state": {
+      "url": "https://didongviet.vn/cart",
+      "main": "Giỏ hàng của bạn\nChọn tất cả (1)\nXoá tất cả\nSamsung Galaxy A07 5G 128GB Chính Hãng\nXanh Lá Cây\n4.990.000 đ\n5.090.000 đ\n−\n2\n+\n0 Quà tặng\n9.980.000 đ\nTiết kiệm\n200.000 đ\nTrả góp 0%\nMUA NGAY (1)",
+      "quantities": [
+        "2"
+      ],
+      "checked": [
+        true,
+        true
+      ],
+      "notices": [
+        "Chọn chuẩn quá!",
+        "Giỏ hàng | Di Động Việt"
+      ]
+    },
+    "totals": {
+      "total": 9980000,
+      "saving": 200000
+    }
+  },
+  "checkout": {
+    "order": "Samsung Galaxy A07 5G 128GB Chính Hãng\nXanh Lá Cây\n4.990.000 đ\n5.090.000 đ\nSố lượng: 1",
+    "totals": {
+      "total": 4990000,
+      "saving": 100000
+    }
+  }
+}

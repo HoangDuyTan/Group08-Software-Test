@@ -1,0 +1,20 @@
+{
+  "onlineMethodCount": 9,
+  "observations": [
+    {
+      "reopen": 1,
+      "radioCount": 0,
+      "requestCount": 1
+    },
+    {
+      "reopen": 2,
+      "radioCount": 0,
+      "requestCount": 1
+    },
+    {
+      "reopen": 3,
+      "radioCount": 0,
+      "requestCount": 1
+    }
+  ]
+}

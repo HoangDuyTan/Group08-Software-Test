@@ -1,0 +1,212 @@
+{
+  "id": "DDV-THU-02",
+  "title": "[DDV-THU-02] F13 – OnePay hiển thị American Express khi VietBank có gói AE",
+  "startTime": "2026-12-02T23:19:47.470Z",
+  "durationMs": 10094,
+  "status": "failed",
+  "relatedTestcase": "DDV_F13_018",
+  "scope": "Mở rộng OnePay sang chọn ngân hàng/loại thẻ được cấu hình hỗ trợ.",
+  "errors": [
+    "Error: Bộ chọn thẻ phải cung cấp AE/American Express có trong dữ liệu VietBank\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\n  212 |     expect(visaResponse.ok(), 'Visa đối chứng của chính VietBank phải tính được báo giá').toBe(true);\n  213 |     expect(shownNames.some(name => /^(American Express|AMEX|AE)$/i.test(name ?? '')),\n> 214 |         'Bộ chọn thẻ phải cung cấp AE/American Express có trong dữ liệu VietBank').toBe(true);\n      |                                                                                    ^\n  215 | });\n  216 |\n  217 | test('[DDV-THU-03] F13 – Payoo giữ bộ chọn ngân hàng sau khi chọn ACB', async ({ page }) => {\n    at C:\\Group08-Software-Test\\Automation Testing Project - Group08\\tests\\23130318_TranThiMinhThu_TestScripts\\23130318_TranThiMinhThu_ASM09.spec.ts:214:84"
+  ],
+  "observations": [
+    {
+      "name": "DDV-THU-02-card-selector.json",
+      "data": {
+        "status": 200,
+        "bank": {
+          "id": "ITA_0000014",
+          "bankCode": "BFTVVNVX",
+          "bankName": "VietBank",
+          "cards": [
+            {
+              "type": "JC",
+              "name": "JCB",
+              "description": "JCB Card",
+              "times": [
+                {
+                  "time": 3,
+                  "fee_amount": 109270,
+                  "monthly_amount": 1699757
+                },
+                {
+                  "time": 6,
+                  "fee_amount": 184815,
+                  "monthly_amount": 862469
+                },
+                {
+                  "time": 9,
+                  "fee_amount": 245760,
+                  "monthly_amount": 581751
+                },
+                {
+                  "time": 12,
+                  "fee_amount": 348646,
+                  "monthly_amount": 444887
+                }
+              ]
+            },
+            {
+              "type": "AE",
+              "name": "American Express",
+              "description": "American Express Credit Card",
+              "times": [
+                {
+                  "time": 3,
+                  "fee_amount": 109843,
+                  "monthly_amount": 1699948
+                },
+                {
+                  "time": 6,
+                  "fee_amount": 185798,
+                  "monthly_amount": 862633
+                },
+                {
+                  "time": 9,
+                  "fee_amount": 247083,
+                  "monthly_amount": 581898
+                },
+                {
+                  "time": 12,
+                  "fee_amount": 350560,
+                  "monthly_amount": 445047
+                }
+              ]
+            },
+            {
+              "type": "VC",
+              "name": "Visa",
+              "description": "Visa Card",
+              "times": [
+                {
+                  "time": 3,
+                  "fee_amount": 109270,
+                  "monthly_amount": 1699757
+                },
+                {
+                  "time": 6,
+                  "fee_amount": 184815,
+                  "monthly_amount": 862469
+                },
+                {
+                  "time": 9,
+                  "fee_amount": 245760,
+                  "monthly_amount": 581751
+                },
+                {
+                  "time": 12,
+                  "fee_amount": 348646,
+                  "monthly_amount": 444887
+                }
+              ]
+            },
+            {
+              "type": "MC",
+              "name": "Mastercard",
+              "description": "Mastercard",
+              "times": [
+                {
+                  "time": 3,
+                  "fee_amount": 109270,
+                  "monthly_amount": 1699757
+                },
+                {
+                  "time": 6,
+                  "fee_amount": 184815,
+                  "monthly_amount": 862469
+                },
+                {
+                  "time": 9,
+                  "fee_amount": 245760,
+                  "monthly_amount": 581751
+                },
+                {
+                  "time": 12,
+                  "fee_amount": 348646,
+                  "monthly_amount": 444887
+                }
+              ]
+            }
+          ],
+          "isInstallmentZeroPercent": false
+        },
+        "amex": {
+          "type": "AE",
+          "name": "American Express",
+          "description": "American Express Credit Card",
+          "times": [
+            {
+              "time": 3,
+              "fee_amount": 109843,
+              "monthly_amount": 1699948
+            },
+            {
+              "time": 6,
+              "fee_amount": 185798,
+              "monthly_amount": 862633
+            },
+            {
+              "time": 9,
+              "fee_amount": 247083,
+              "monthly_amount": 581898
+            },
+            {
+              "time": 12,
+              "fee_amount": 350560,
+              "monthly_amount": 445047
+            }
+          ]
+        },
+        "shownNames": [
+          "Visa",
+          "Mastercard",
+          "JCB"
+        ]
+      }
+    },
+    {
+      "name": "DDV-THU-02-visa-control.json",
+      "data": {
+        "status": 201,
+        "data": {
+          "success": true,
+          "statusCode": "SUCCESS",
+          "data": [
+            {
+              "month": 3,
+              "amountByMonth": 1699757,
+              "fee": 109270,
+              "totalAmount": 5099271
+            },
+            {
+              "month": 6,
+              "amountByMonth": 862469,
+              "fee": 184815,
+              "totalAmount": 5174814
+            },
+            {
+              "month": 9,
+              "amountByMonth": 581751,
+              "fee": 245760,
+              "totalAmount": 5235759
+            },
+            {
+              "month": 12,
+              "amountByMonth": 444887,
+              "fee": 348646,
+              "totalAmount": 5338644
+            }
+          ],
+          "message": "Thành công"
+        }
+      }
+    },
+    {
+      "name": "final-observation.json",
+      "data": {
+        "url": "https://didongviet.vn/installment?method=ONLINE",
+        "text": "Z Fold8 ưu đãi giá sốc\nCửa hàng\nMở cửa 8:00 - 21:30\nTra cứu đơn hàng\nDanh mục\n1800.6018\nGiỏ hàng\nĐăng nhập\nĐiện thoại\nTablet\nMacbook\nHệ sinh thái Apple\nMáy cũ\nGia dụng Bear\nThiết bị công nghệ\nĐồng hồ\nÂm thanh\nPhụ kiện\nThu cũ đổi mới\nTrả góp qua thẻ tín dụng\nThay đổi\nSamsung Galaxy A07 5G 128GB Chính Hãng\nXanh Lá Cây\n4.990.000 đ\n5.090.000 đ\nSố lượng: 1\n\nCHỌN CÔNG TY\n\n1\nChọn ngân hàng trả góp\n2\nChọn loại thẻ\n3\nChọn gói trả góp\n\nBảng tính tham khảo, hạn mức tuỳ thuộc vào hồ sơ được duyệt.\n\nGiá trả góp\n4.990.000 đ\n3 tháng\n6 tháng\n9 tháng\n12 tháng\nĐối tác trả góp\t\n\nGiá mua trả góp\t4.990.000 đ\nTrả mỗi tháng\t1.699.757 đ\nPhí chuyển đổi trả góp\t109.270 đ\nTổng tiền trả góp\t5.099.271 đ\nChênh lệch so với giá gốc\t109.271 đ\nXÁC NHẬN TRẢ GÓP\n\nVề chúng tôi\n\nGiới thiệu về công ty\nLiên hệ hợp tác kinh doanh (B2B)\nƯu đãi dành cho giáo dục\nDanh sách cửa hàng\nTuyển dụng mới nhất\nHướng dẫn mua hàng online\nHướng dẫn mua hàng trả góp\nHướng dẫn thanh toán VNPay\n\nChính sách\n\nChính sách bảo hành\nChính sách bán hàng\nChính sách bảo mật\nChính sách mua hàng trả góp\nChính sách hoàn thuế\nChính sách D-Member\nChính sách giao hàng\nTrung tâm bảo hành Apple tại Việt Nam\n\nTổng đài hỗ trợ\n\nMua ngay\n1800.6018\n(07:30 – 21:30)\nBảo hành tại Di Động Việt\n1800.6729\n(08:00 – 21:00)\nGóp ý\n1800.6306\n(08:00 – 21:30)\n\nPhương thức thanh toán\n\nKết nối với Di Động Việt\n\nĐối tác của Di Động Việt\n\nTải ứng dụng nhận nhiều ưu đãi\n\nCông Ty Cổ phần Công Nghệ Di Động Việt - 77 Trần Quang Khải, P. Tân Định, TP. Hồ Chí Minh. Mã số doanh nghiệp: 0312193244, nơi cấp: Sở Tài chính thành phố Hồ Chí Minh.\n\nMST: 0312193244. Đại diện theo pháp luật: Nguyễn Ngọc Đạt - Điện thoại: 1800.6018 (miễn phí) - Email: lienhe@didongviet.vn - Bản quyền thuộc về Di Động Việt."
+      }
+    }
+  ]
+}

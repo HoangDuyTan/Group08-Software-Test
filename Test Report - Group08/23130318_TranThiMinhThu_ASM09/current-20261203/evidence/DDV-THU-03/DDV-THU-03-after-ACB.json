@@ -1,0 +1,41 @@
+{
+  "banks": [],
+  "quote": {
+    "success": true,
+    "statusCode": "SUCCESS",
+    "data": {
+      "totalAmount": 4990000,
+      "loanAmount": 4990000,
+      "bankCode": "ACB",
+      "plans": [
+        {
+          "month": 3,
+          "amountByMonth": 1731059,
+          "fee": 203176,
+          "totalAmount": 5193176
+        },
+        {
+          "month": 6,
+          "amountByMonth": 879249,
+          "fee": 285494,
+          "totalAmount": 5275494
+        },
+        {
+          "month": 9,
+          "amountByMonth": 592426,
+          "fee": 341838,
+          "totalAmount": 5331838
+        },
+        {
+          "month": 12,
+          "amountByMonth": 449117,
+          "fee": 399400,
+          "totalAmount": 5389400
+        }
+      ],
+      "banks": []
+    },
+    "message": "Thành công"
+  },
+  "status": 201
+}

@@ -1,0 +1,60 @@
+{
+  "enabledWhilePending": true,
+  "config": {
+    "gatewayId": 19,
+    "provider": "ONEPAY_INSTALLMENT",
+    "gatewayName": "OnePay (Trả góp)",
+    "bankCode": "SHBAVNVX",
+    "cardType": "VISA",
+    "hasBankStep": true,
+    "prepaidAmount": 0,
+    "monthlyPayment": 1697986,
+    "tenor": 3,
+    "totalAmount": 5093958,
+    "totalInterestAndFee": 103958,
+    "feeDetails": [
+      {
+        "label": "Phí chuyển đổi trả góp",
+        "amount": 103958
+      }
+    ],
+    "requiresOnlinePayment": true
+  },
+  "correct": {
+    "month": 3,
+    "amountByMonth": 1696219,
+    "fee": 98658,
+    "totalAmount": 5088657
+  },
+  "originalSHBResponse": {
+    "success": true,
+    "statusCode": "SUCCESS",
+    "data": [
+      {
+        "month": 3,
+        "amountByMonth": 1696219,
+        "fee": 98658,
+        "totalAmount": 5088657
+      },
+      {
+        "month": 6,
+        "amountByMonth": 855678,
+        "fee": 144068,
+        "totalAmount": 5134068
+      },
+      {
+        "month": 9,
+        "amountByMonth": 574979,
+        "fee": 184815,
+        "totalAmount": 5174811
+      },
+      {
+        "month": 12,
+        "amountByMonth": 433298,
+        "fee": 209575,
+        "totalAmount": 5199576
+      }
+    ],
+    "message": "Thành công"
+  }
+}

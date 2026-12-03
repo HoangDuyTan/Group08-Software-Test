@@ -1,0 +1,122 @@
+{
+  "id": "DDV-THU-07",
+  "title": "[DDV-THU-07] [DDV_F14_029 mở rộng] F14 – Bộ chọn thanh toán giữ focus trong panel",
+  "startTime": "2026-12-02T23:21:01.557Z",
+  "durationMs": 24870,
+  "status": "failed",
+  "relatedTestcase": "DDV_F14_029",
+  "scope": "Mở rộng tương tác bàn phím của panel mở/đóng bằng Escape: focus khi mở, Tab và trả focus khi đóng.",
+  "errors": [
+    "Error: Mở panel thanh toán phải chuyển focus vào panel\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\n  531 |   await expect(dialog).toBeHidden();\n  532 |   await asmAttach(page, 'DDV-THU-07-after-escape', { focusRecords, dialogClosed: true });\n> 533 |   expect.soft(focusRecords[0].inside, 'Mở panel thanh toán phải chuyển focus vào panel').toBe(true);\n      |                                                                                          ^\n  534 |   expect.soft(focusRecords.every(record => record.inside), 'Tab không được đi tới nội dung nền khi panel đang mở').toBe(true);\n  535 |   await expect(page.locator('#payment-change-btn'), 'Đóng panel cần trả focus về nút mở').toBeFocused();\n  536 | });\n    at C:\\Group08-Software-Test\\Automation Testing Project - Group08\\tests\\23130318_TranThiMinhThu_TestScripts\\23130318_TranThiMinhThu_ASM09.spec.ts:533:90",
+    "Error: Tab không được đi tới nội dung nền khi panel đang mở\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\n  532 |   await asmAttach(page, 'DDV-THU-07-after-escape', { focusRecords, dialogClosed: true });\n  533 |   expect.soft(focusRecords[0].inside, 'Mở panel thanh toán phải chuyển focus vào panel').toBe(true);\n> 534 |   expect.soft(focusRecords.every(record => record.inside), 'Tab không được đi tới nội dung nền khi panel đang mở').toBe(true);\n      |                                                                                                                    ^\n  535 |   await expect(page.locator('#payment-change-btn'), 'Đóng panel cần trả focus về nút mở').toBeFocused();\n  536 | });\n  537 |\n    at C:\\Group08-Software-Test\\Automation Testing Project - Group08\\tests\\23130318_TranThiMinhThu_TestScripts\\23130318_TranThiMinhThu_ASM09.spec.ts:534:116",
+    "Error: Đóng panel cần trả focus về nút mở\n\nexpect(locator).toBeFocused() failed\n\nLocator:  locator('#payment-change-btn')\nExpected: focused\nReceived: inactive\nTimeout:  15000ms\n\nCall log:\n  - Đóng panel cần trả focus về nút mở locator('#payment-change-btn') with timeout 15000ms\n  - waiting for locator('#payment-change-btn')\n    33 × locator resolved to <button type=\"button\" id=\"payment-change-btn\" aria-label=\"Thay đổi phương thức thanh toán\" class=\"flex w-full items-center gap-2 md:gap-3 cursor-pointer rounded-xl transition-colors hover:bg-gray-50 active:bg-gray-100\">…</button>\n       - unexpected value \"inactive\"\n\n\n  533 |   expect.soft(focusRecords[0].inside, 'Mở panel thanh toán phải chuyển focus vào panel').toBe(true);\n  534 |   expect.soft(focusRecords.every(record => record.inside), 'Tab không được đi tới nội dung nền khi panel đang mở').toBe(true);\n> 535 |   await expect(page.locator('#payment-change-btn'), 'Đóng panel cần trả focus về nút mở').toBeFocused();\n      |                                                                                           ^\n  536 | });\n  537 |\n  538 | test('[DDV-THU-08] [DDV_F15_028 mở rộng] F15 – Checkout giữ đúng số lượng và giá khi cập nhật giỏ đang chờ', async ({ page }) => {\n    at C:\\Group08-Software-Test\\Automation Testing Project - Group08\\tests\\23130318_TranThiMinhThu_TestScripts\\23130318_TranThiMinhThu_ASM09.spec.ts:535:91"
+  ],
+  "observations": [
+    {
+      "name": "DDV-THU-07-focus-before-escape.json",
+      "data": {
+        "focusRecords": [
+          {
+            "step": "opened",
+            "tag": "BUTTON",
+            "id": "payment-change-btn",
+            "text": "Chuyển khoản ngân hàngThay đổi",
+            "inside": false
+          },
+          {
+            "step": "Tab 1",
+            "tag": "BUTTON",
+            "id": "voucher-trigger-btn",
+            "text": "Chọn mã ưu đãi",
+            "inside": false
+          },
+          {
+            "step": "Tab 2",
+            "tag": "A",
+            "id": "",
+            "text": "Điều khoản sử dụng",
+            "inside": false
+          },
+          {
+            "step": "Tab 3",
+            "tag": "A",
+            "id": "",
+            "text": "Chính sách xử lý dữ liệu cá nhân",
+            "inside": false
+          },
+          {
+            "step": "Tab 4",
+            "tag": "BUTTON",
+            "id": "",
+            "text": "0 Quà tặng",
+            "inside": false
+          },
+          {
+            "step": "Tab 5",
+            "tag": "BUTTON",
+            "id": "",
+            "text": "ĐẶT HÀNG (1)",
+            "inside": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "DDV-THU-07-after-escape.json",
+      "data": {
+        "focusRecords": [
+          {
+            "step": "opened",
+            "tag": "BUTTON",
+            "id": "payment-change-btn",
+            "text": "Chuyển khoản ngân hàngThay đổi",
+            "inside": false
+          },
+          {
+            "step": "Tab 1",
+            "tag": "BUTTON",
+            "id": "voucher-trigger-btn",
+            "text": "Chọn mã ưu đãi",
+            "inside": false
+          },
+          {
+            "step": "Tab 2",
+            "tag": "A",
+            "id": "",
+            "text": "Điều khoản sử dụng",
+            "inside": false
+          },
+          {
+            "step": "Tab 3",
+            "tag": "A",
+            "id": "",
+            "text": "Chính sách xử lý dữ liệu cá nhân",
+            "inside": false
+          },
+          {
+            "step": "Tab 4",
+            "tag": "BUTTON",
+            "id": "",
+            "text": "0 Quà tặng",
+            "inside": false
+          },
+          {
+            "step": "Tab 5",
+            "tag": "BUTTON",
+            "id": "",
+            "text": "ĐẶT HÀNG (1)",
+            "inside": false
+          }
+        ],
+        "dialogClosed": true
+      }
+    },
+    {
+      "name": "final-observation.json",
+      "data": {
+        "url": "https://didongviet.vn/checkout",
+        "text": "Z Fold8 ưu đãi giá sốc\nCửa hàng\nMở cửa 8:00 - 21:30\nTra cứu đơn hàng\nDanh mục\n1800.6018\nGiỏ hàng\nĐăng nhập\nĐiện thoại\nTablet\nMacbook\nHệ sinh thái Apple\nMáy cũ\nGia dụng Bear\nThiết bị công nghệ\nĐồng hồ\nÂm thanh\nPhụ kiện\nThu cũ đổi mới\nThanh toán\nSamsung Galaxy A07 5G 128GB Chính Hãng\nXanh Lá Cây\n4.990.000 đ\n5.090.000 đ\nSố lượng: 1\n\nĐịa chỉ nhận hàng\n\nVui lòng thêm địa chỉ nhận hàng\n\nXuất hoá đơn công ty?\nThông tin thanh toán\nChuyển khoản ngân hàng\nThay đổi\nChọn mã ưu đãi\n\nThông tin đơn hàng\n\nTạm tính\n4.990.000 đ\nPhí vận chuyển\nMiễn phí\nTổng tiền\n4.990.000 đ\n\nBằng việc tiến hành đặt mua hàng, bạn đồng ý với Điều khoản sử dụng và Chính sách xử lý dữ liệu cá nhân của Di Động Việt.\n\n0 Quà tặng\n4.990.000 đ\nTiết kiệm\n100.000 đ\nĐẶT HÀNG (1)\n\nVề chúng tôi\n\nGiới thiệu về công ty\nLiên hệ hợp tác kinh doanh (B2B)\nƯu đãi dành cho giáo dục\nDanh sách cửa hàng\nTuyển dụng mới nhất\nHướng dẫn mua hàng online\nHướng dẫn mua hàng trả góp\nHướng dẫn thanh toán VNPay\n\nChính sách\n\nChính sách bảo hành\nChính sách bán hàng\nChính sách bảo mật\nChính sách mua hàng trả góp\nChính sách hoàn thuế\nChính sách D-Member\nChính sách giao hàng\nTrung tâm bảo hành Apple tại Việt Nam\n\nTổng đài hỗ trợ\n\nMua ngay\n1800.6018\n(07:30 – 21:30)\nBảo hành tại Di Động Việt\n1800.6729\n(08:00 – 21:00)\nGóp ý\n1800.6306\n(08:00 – 21:30)\n\nPhương thức thanh toán\n\nKết nối với Di Động Việt\n\nĐối tác của Di Động Việt\n\nTải ứng dụng nhận nhiều ưu đãi\n\nCông Ty Cổ phần Công Nghệ Di Động Việt - 77 Trần Quang Khải, P. Tân Định, TP. Hồ Chí Minh. Mã số doanh nghiệp: 0312193244, nơi cấp: Sở Tài chính thành phố Hồ Chí Minh.\n\nMST: 0312193244. Đại diện theo pháp luật: Nguyễn Ngọc Đạt - Điện thoại: 1800.6018 (miễn phí) - Email: lienhe@didongviet.vn - Bản quyền thuộc về Di Động Việt."
+      }
+    }
+  ]
+}
