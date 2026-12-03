@@ -7,7 +7,9 @@ import {
 /**
  * Bài tập 9 – Trần Thị Minh Thư – 23130318.
  * 10 ca kiểm thử hồi quy tương ứng với DDV-THU-01…10 trong báo cáo cá nhân.
- * Bảy lỗi giữ minh chứng ngày 12/11; thay 07/08/10 bằng lỗi độc lập ngày 25/11/2026.
+ * Bộ hiện tại: F13 có 5 lỗi, F14 có 3 lỗi, F15 có 2 lỗi; tái hiện ngày 03/12/2026.
+ * Ca 08 thay ưu đãi quà đã hết hạn bằng lỗi checkout lấy số lượng/tổng cũ khi giỏ đang cập nhật.
+ * ID ASM08 là testcase liên quan được mở rộng; ID DDV-THU-xx là kịch bản hồi quy cụ thể.
  * Kịch bản mở rộng liên kết tới testcase ASM08 qua annotation; mã ca chạy là DDV-THU-xx.
  * Các phép kiểm tra mô tả hành vi đúng: lỗi còn tồn tại sẽ làm ca kiểm thử thất bại.
  * Hết thời gian chờ, sản phẩm hết hàng hoặc API đổi cấu trúc là lỗi chuẩn bị kiểm thử;
@@ -535,54 +537,77 @@ test('[DDV-THU-07] [DDV_F14_029 mở rộng] F14 – Bộ chọn thanh toán gi�
   await expect(page.locator('#payment-change-btn'), 'Đóng panel cần trả focus về nút mở').toBeFocused();
 });
 
-test('[DDV-THU-08] [DDV_F15_028 mở rộng] F15 – Quà tặng đã công bố được thể hiện trong giỏ và checkout', async ({ page }) => {
-  const product = `${ASM_BASE}/dien-thoai/samsung-galaxy-a08.html`;
-  const publishedGift = 'Tặng bộ sạc Samsung 25W kèm cáp Type-C to Type-C';
-  await asmOpenProduct(page, product);
-  const offer = page.getByText(publishedGift, { exact: true });
-  await expect(offer, 'SETUP: sản phẩm cần đang công bố đúng quà tặng được kiểm tra').toBeVisible();
-  const offerRow = await offer.locator('xpath=ancestor::li[1]').innerText();
-  await asmAttach(page, 'DDV-THU-08-published-gift', { product, offerRow });
-  const giftResponses: unknown[] = [];
-  const pending: Promise<void>[] = [];
-  const listener = (response: Response) => {
-    if (new URL(response.url()).pathname === '/api/fe/carts/gifts') {
-      pending.push((async () => {
-        giftResponses.push({ url: response.url(), status: response.status(), body: await response.json() });
-      })().catch(() => undefined));
-    }
-  };
-  page.on('response', listener);
+test('[DDV-THU-08] [DDV_F15_028 mở rộng] F15 – Checkout giữ đúng số lượng và giá khi cập nhật giỏ đang chờ', async ({ page }) => {
+  await asmOpenProduct(page, f15A07);
+  await f15Add(page);
+  await f15OpenCart(page);
+  const row = f15CartRows(page).first();
+  await expect(f15Quantity(row)).toHaveText('1');
+  const initial = await f15Totals(page);
+  // Giữ phản hồi thật để tái hiện mạng chậm; không sửa payload hoặc nội dung phản hồi.
+  const quantityUrl = '**/api/fe/carts/items/quantity';
+  let release!: () => void;
+  const held = new Promise<void>(resolve => { release = resolve; });
+  let received!: () => void;
+  const responseReceived = new Promise<void>(resolve => { received = resolve; });
+  let finished!: () => void;
+  const responseDelivered = new Promise<void>(resolve => { finished = resolve; });
+  let mutation: { status: number; body: unknown; input: unknown } | undefined;
+  await page.route(quantityUrl, async route => {
+    try {
+      const response = await route.fetch();
+      mutation = { status: response.status(), body: await response.json(), input: route.request().postDataJSON() };
+      received();
+      await held;
+      await route.fulfill({ response });
+    } finally { received(); finished(); }
+  });
   try {
-    await f15Add(page);
-    await f15OpenCart(page);
-    const giftButton = page.getByRole('button', { name: 'Xem quà tặng', exact: true });
-    const cartCount = await giftButton.innerText();
-    await asmClick(giftButton);
-    let drawer = page.getByRole('dialog');
-    await expect(drawer).toBeVisible();
-    await expect(drawer).toContainText('Quà tặng');
-    const cartGiftText = await drawer.innerText();
-    await asmAttach(page, 'DDV-THU-08-cart-gifts', { publishedGift, offerRow, cartCount, cartGiftText });
-    await page.keyboard.press('Escape');
-    await expect(drawer).toBeHidden();
+    await asmClick(row.getByRole('button', { name: 'Tăng số lượng', exact: true }));
+    await responseReceived;
+    expect(mutation?.status, 'SETUP: cập nhật số lượng thật phải trả HTTP thành công').toBe(200);
+    await expect(f15Quantity(row)).toHaveText('2');
+    const pendingCart = { state: await f15Snapshot(page), totals: await f15Totals(page) };
+    expect(pendingCart.totals.total).toBe(initial.total * 2);
+    const buyEnabledWhilePending = await f15CartBuy(page).isEnabled();
+    await asmAttach(page, 'DDV-THU-08-cart-update-pending', { initial, mutation, pendingCart, buyEnabledWhilePending });
+    if (buyEnabledWhilePending) {
+      await asmClick(f15CartBuy(page));
+      await expect(page).toHaveURL(/\/checkout(?:[/?#]|$)/);
+    }
+    release();
+    await responseDelivered;
+    if (!buyEnabledWhilePending) {
+      await expect(f15CartBuy(page)).toBeEnabled();
+      await asmClick(f15CartBuy(page));
+      await expect(page).toHaveURL(/\/checkout(?:[/?#]|$)/);
+    }
+    await page.unroute(quantityUrl);
+    await expect(f15CheckoutOrder(page)).toBeVisible();
+    await page.waitForTimeout(2_000);
+    const checkout = { order: await f15CheckoutOrder(page).innerText(), totals: await f15Totals(page) };
+    await asmAttach(page, 'DDV-THU-08-stale-checkout', { mutation, pendingCart, checkout });
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await expect(f15CheckoutOrder(page)).toBeVisible();
+    const reloaded = { order: await f15CheckoutOrder(page).innerText(), totals: await f15Totals(page) };
+    await asmAttach(page, 'DDV-THU-08-checkout-after-reload', reloaded);
+    // Đối chứng máy chủ đã lưu x2; vào lại checkout từ giỏ khôi phục giá đúng.
+    await page.goto(`${ASM_BASE}/cart`, { waitUntil: 'domcontentloaded' });
+    await f15CartReady(page);
+    await expect(f15Quantity(f15CartRows(page).first())).toHaveText('2');
+    const savedCart = await f15Totals(page);
+    expect(savedCart.total).toBe(pendingCart.totals.total);
     await asmClick(f15CartBuy(page));
     await expect(page).toHaveURL(/\/checkout(?:[/?#]|$)/);
-    await expect(f15CheckoutOrder(page)).toContainText('Samsung Galaxy A08 64GB');
-    const checkoutCount = await giftButton.innerText();
-    await asmClick(giftButton);
-    drawer = page.getByRole('dialog');
-    await expect(drawer).toBeVisible();
-    const checkoutGiftText = await drawer.innerText();
-    await Promise.all(pending);
-    await asmAttach(page, 'DDV-THU-08-checkout-gifts', {
-      product, publishedGift, offerRow, cartCount, cartGiftText, checkoutCount, checkoutGiftText, giftResponses,
-    });
-    // Chỉ đối chiếu thông tin ưu đãi, không suy luận về quà trong lần giao hàng thực tế.
-    expect.soft(cartGiftText, 'Giỏ cần thể hiện bộ sạc đã được công bố cho sản phẩm').toMatch(/Samsung.*25W|25W.*Type.C/i);
-    expect(checkoutGiftText, 'Checkout cần giữ thông tin quà tặng đã công bố').toMatch(/Samsung.*25W|25W.*Type.C/i);
+    await expect(f15CheckoutOrder(page)).toContainText('Số lượng: 2');
+    await expect.poll(async () => (await f15Totals(page)).total).toBe(savedCart.total);
+    await asmAttach(page, 'DDV-THU-08-reentry-control', { savedCart, order: await f15CheckoutOrder(page).innerText(), totals: await f15Totals(page) });
+    expect.soft(checkout.order, 'Chuyển giỏ x2 sang checkout phải giữ số lượng 2').toContain('Số lượng: 2');
+    expect.soft(checkout.totals.total, 'Checkout phải giữ tổng giá khuyến mãi của giỏ x2').toBe(pendingCart.totals.total);
+    expect(reloaded.totals.total, 'Tải lại checkout phải đồng bộ với giỏ đã cập nhật thành công').toBe(savedCart.total);
   } finally {
-    page.off('response', listener);
+    release();
+    await page.unroute(quantityUrl);
   }
 });
 
