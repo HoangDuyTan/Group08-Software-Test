@@ -1,7 +1,7 @@
 1. GitHub Repository URL: https://github.com/HoangDuyTan/Group08-Software-Test.git
-2. Google Sheets - Function Analysis, Test Scenarios and Test Cases URL: https://docs.google.com/spreadsheets/d/1BwBAX3J3XSvE-aWFkWhW7gbV0rr_FUE12WIoas1YP_o/edit?usp=drive_link
-3. Google Sheets - Task Assignment and Progress URL: https://docs.google.com/spreadsheets/d/1Du6GTpF8vUBkYzes03lDkbpww_CLN1Nep7LdmUb5VUI/edit?usp=sharing
-4. Google Sheets - Group08_Defects URL: https://docs.google.com/spreadsheets/d/17VeFD6110NPpneF5JzfU9Wwv2ukMvzr5ERXA5gat26E/edit?usp=drive_link
+2. Google Sheets - Function Analysis, Test Scenarios and Test Cases URL: https://docs.google.com/spreadsheets/d/1WYTf0Kv9sEbFEg6cAJDkyouQqcSVH--3gslo3YVPvbg/edit?usp=sharing
+3. Google Sheets - Task Assignment and Progress URL: https://docs.google.com/spreadsheets/d/1HmWLgJCfOVUgXjfJmq-9fXf3Om0CA4pK41KKhC7dDto/edit?usp=sharing
+4. Google Sheets - Group08_Defects URL: https://docs.google.com/spreadsheets/d/1Ijwl2mgbU_v6nsvm5Vwxjb-YKZ0LjR1D3teh2NuoOoo/edit?usp=sharing
 5. Google Slides - Final Presentation URL: https://docs.google.com/presentation/d/1PxLU-p-fxQHBWPXLbztjLBNkoec6HXM3E_8KpeFEFQc/edit?usp=sharing
 6. Google Drive - Test Report and Evidence URL: https://drive.google.com/drive/folders/1h6d84iS89yu4RRQoEA78ZFVsldzi3NmO?usp=sharing
 7. Website URL: https://didongviet.vn/
