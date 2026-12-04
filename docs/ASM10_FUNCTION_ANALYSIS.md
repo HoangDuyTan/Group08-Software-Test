@@ -1,6 +1,6 @@
 # Assignment 10 · Phân tích chức năng và thiết kế kiểm thử nhóm 08
 
-Nhóm kiểm thử 15 chức năng của Di Động Việt. Phân tích dưới đây tổng hợp phạm vi, dữ liệu và điều kiện kiểm tra từ [TestDesign và Test Cases dùng chung](https://docs.google.com/spreadsheets/d/1BwBAX3J3XSvE-aWFkWhW7gbV0rr_FUE12WIoas1YP_o/edit?usp=drive_link), đối chiếu với các spec đã tích hợp. Mỗi thành viên chịu trách nhiệm xác nhận quy tắc nghiệp vụ, kết quả và minh chứng của phần mình trên Sheet chung.
+Nhóm kiểm thử 15 chức năng của Di Động Việt. Phạm vi, dữ liệu và điều kiện dưới đây được đối chiếu với các spec tích hợp và các tab Test case List, TestDesign, F01–F15 trong [Google Sheets dùng chung](https://docs.google.com/spreadsheets/d/1WYTf0Kv9sEbFEg6cAJDkyouQqcSVH--3gslo3YVPvbg/edit?usp=sharing). Mỗi thành viên cập nhật quy tắc nghiệp vụ, kết quả và minh chứng cho ba chức năng được giao trên Sheet chung.
 
 ## Phân công và phạm vi thực thi
 
@@ -59,6 +59,6 @@ Các ca có liên quan đến xác thực hoặc phân quyền dùng fixture đ�
 
 ## Nguồn kết quả của nhóm
 
-- Sheet Test Cases lưu 460 ID. Các tab F07–F09 có trường Actual Result và Evidence riêng tại lần rà soát 03/12/2026. Bổ sung hai trường này cho các tab còn lại từ report và minh chứng của từng ca.
-- [Kế hoạch automation](../Automation%20Testing%20Project%20-%20Group08/Group08_AutomationPlan.md) nêu dữ liệu, cách chạy và lưu kết quả. [Hướng dẫn full suite](ASM10_FULL_SUITE_GUIDE.md) mô tả report theo mã lượt.
+- Sheet Test Cases lưu 460 ID. Cả 15 tab F01–F15 có trường Actual Result và Evidence trong bản đối chiếu ngày 04/12/2026.
+- [Kế hoạch automation](Group08_AutomationPlan.md) nêu phạm vi và dữ liệu kiểm thử. [README nhóm](../README.md#báo-cáo-và-minh-chứng) hướng dẫn mở report theo mã lượt.
 - [Defect Analysis](ASM10_DEFECT_ANALYSIS.md) tổng hợp cả năm thành viên, gồm số dòng báo cáo, mức độ, nhóm lỗi, chức năng và tình trạng kiểm chứng.

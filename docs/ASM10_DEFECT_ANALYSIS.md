@@ -1,6 +1,6 @@
 # Assignment 10 · Phân tích defect nhóm 08
 
-Đối chiếu ngày **03/12/2026** với [Google Sheets Defect List](https://docs.google.com/spreadsheets/d/17VeFD6110NPpneF5JzfU9Wwv2ukMvzr5ERXA5gat26E/edit?usp=drive_link) và [hồ sơ minh chứng của nhóm](../Test%20Report%20-%20Group08/REPORT_INDEX.md). Nhóm có **50 dòng báo cáo**, 10 dòng mỗi người. Tổng số defect độc lập đủ bằng chứng vẫn cần xác nhận theo trạng thái, hiện tượng và đối chứng của từng dòng.
+Đối chiếu ngày **04/12/2026** với [Group08_Defects](https://docs.google.com/spreadsheets/d/1Ijwl2mgbU_v6nsvm5Vwxjb-YKZ0LjR1D3teh2NuoOoo/edit?usp=sharing) và [hồ sơ minh chứng của nhóm](../Test%20Report%20-%20Group08/REPORT_INDEX.md). Sheet ghi **50 dòng báo cáo**, 10 dòng mỗi người. Số defect độc lập đủ bằng chứng còn phụ thuộc vào trạng thái tái hiện và việc đối chiếu các hiện tượng có thể trùng.
 
 | Thành viên | Phạm vi | Dòng trên Sheet | High / Medium / Low trên Sheet | Trạng thái tại thời điểm đọc |
 | --- | --- | ---: | --- | --- |
@@ -8,14 +8,14 @@
 | Nguyễn Trường Giang | F04–F06 | 10 | 4 / 6 / 0 | 10 Open – Reproduced theo Sheet. |
 | Hoàng Duy Tân | F07–F09 | 10 | 2 / 7 / 1 | 8 Open, 1 cần rà lại kỳ vọng UX và 1 tái hiện gián đoạn. |
 | Nguyễn Văn Anh Hàn | F10–F12 | 10 | 3 / 5 / 2 | 10 Open theo Sheet. |
-| Trần Thị Minh Thư | F13–F15 | 10 | 4 / 6 / 0 | Sheet đang là bản cũ. Bản 03/12 có 3 High, 7 Medium. |
-| **Tổng theo Sheet** | **F01–F15** | **50** | **13 / 30 / 7** | Thống kê dòng, gồm cả lỗi chưa đủ điều kiện xác nhận. |
+| Trần Thị Minh Thư | F13–F15 | 10 | 3 / 7 / 0 | 10 Open – Reproduced (03/12/2026). |
+| **Tổng theo Sheet** | **F01–F15** | **50** | **12 / 31 / 7** | Gồm cả các dòng chờ xác minh. |
 
-Khi thay đúng 10 dòng của Thư bằng bộ 03/12, tổng mức độ theo các dòng sẽ là **12 High, 31 Medium, 7 Low**. Ba mã THU-07, THU-08, THU-10 giữ nguyên nhưng nội dung thay đổi. Mục lục và ảnh trong repo phải được đối chiếu theo bộ ngày 03/12 khi bảo vệ.
+Tra mã testcase liên quan và minh chứng theo từng dòng trong [Group08_Defects](https://docs.google.com/spreadsheets/d/1Ijwl2mgbU_v6nsvm5Vwxjb-YKZ0LjR1D3teh2NuoOoo/edit?usp=sharing).
 
 ## Phân bố 50 dòng theo chức năng và nhóm lỗi
 
-Bảng lấy 40 dòng của các thành viên từ Sheet và 10 dòng của Thư từ bộ 03/12. Mỗi dòng có một nhóm chính theo hiện tượng được mô tả. Các số liệu bao gồm báo cáo đang chờ xác minh.
+Bảng phân tích toàn bộ 50 dòng trên Sheet theo chức năng và chọn một nhóm lỗi chính cho mỗi dòng dựa trên hiện tượng ghi nhận.
 
 | Thành viên | Số dòng theo chức năng | Chức năng | Đầu vào | Biên | Nghiệp vụ | Trạng thái | Tích hợp | Ngoại lệ |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -40,7 +40,7 @@ Bảng ghi hiện tượng tại lượt quan sát và đề xuất cách kiểm
 | Hàn · DDV-HAN-02 · F10 | Báo giá máy loại 4–6 cộng 3.500.000 ₫ dù điều kiện trên popup ghi loại 1–3. Số tiền thu dự kiến có thể gây hiểu nhầm. | Phần tính trợ giá và phần hiện điều kiện có thể dùng quy tắc khác nhau. | Dùng cùng quy tắc cho giá và thông báo. Đối chiếu loại 1–3 với loại 4–6 trên cùng model. |
 | Thư · DDV-THU-01 · F13 | Dòng Gốc + Lãi hiển thị 3.992.000 ₫ trong khi giá trị đối chiếu là 4.373.136 ₫ ở cùng gói Home Credit. | Dòng báo giá có thể lấy trường tiền gốc. | Hiển thị đúng giá trị gốc cộng lãi. Kiểm tra gói có lãi và gói 0% với cùng cấu hình trả trước và kỳ hạn. |
 
-Xem [mục lục minh chứng của cả năm thành viên](../Test%20Report%20-%20Group08/REPORT_INDEX.md) và [bảng đối chiếu các mã F13–F15](ASM10_23130318_F13_F15.md).
+Xem [mục lục minh chứng của cả năm thành viên](../Test%20Report%20-%20Group08/REPORT_INDEX.md).
 
 ## Rủi ro và việc cần đối chiếu
 

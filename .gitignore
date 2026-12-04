@@ -8,6 +8,10 @@
 **/.cache/
 **/*.log.bak
 
+# Local presentation exports and automated ASM09 reruns.
+/outputs/
+/Test Report - Group08/23130067_PhamMinhDuc_ASM09/HUNT10_REAL/runs/
+
 # Report HTML, JSON, XML and selected evidence are intentionally NOT ignored
 # because Assignment 8 requires them in the repository after the real run.
 
