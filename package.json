@@ -1,0 +1,35 @@
+{
+  "name": "group08-software-test",
+  "version": "1.0.0",
+  "description": "Group08 – Playwright test suite for Di Động Việt (F01–F15 and ASM09)",
+  "scripts": {
+    "test": "playwright test --workers=1",
+    "test:all": "playwright test --workers=1",
+    "test:list": "playwright test --list",
+    "test:asm10": "node scripts/run-asm10.mjs",
+    "test:report": "playwright show-report test-results/latest/html-report",
+    "report:summary": "node scripts/summarize-report.mjs",
+    "test:f07": "playwright test test-scripts/23130291_HoangDuyTan_TestScripts/F07 --project=chromium --workers=1",
+    "test:f08": "playwright test test-scripts/23130291_HoangDuyTan_TestScripts/F08 --project=chromium --workers=1",
+    "test:f09": "playwright test test-scripts/23130291_HoangDuyTan_TestScripts/F09 --project=chromium --workers=1",
+    "test:f13": "playwright test test-scripts/23130318_TranThiMinhThu_TestScripts/F13 --project=chromium --workers=1",
+    "test:f14": "playwright test test-scripts/23130318_TranThiMinhThu_TestScripts/F14 --project=chromium --workers=1",
+    "test:f15": "playwright test test-scripts/23130318_TranThiMinhThu_TestScripts/F15 --project=chromium --workers=1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HoangDuyTan/Group08-Software-Test.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/HoangDuyTan/Group08-Software-Test/issues"
+  },
+  "homepage": "https://github.com/HoangDuyTan/Group08-Software-Test#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "@types/node": "^24.19.2"
+  }
+}
