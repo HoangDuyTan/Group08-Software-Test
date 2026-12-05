@@ -80,6 +80,8 @@ Dùng dữ liệu tổng hợp và fixture được phép. Các luồng trên we
 
 ## Báo cáo và minh chứng
 
+Mở Google Drive của nhóm để xem báo cáo, ảnh chụp màn hình, log và minh chứng đã lưu ở đó. Mục lục trên GitHub dẫn đến báo cáo theo từng chức năng và thư mục Drive của từng thành viên. [Google Drive nhóm — Test Reports và Evidence](https://drive.google.com/drive/folders/1h6d84iS89yu4RRQoEA78ZFVsldzi3NmO?usp=sharing) · [Mục lục báo cáo trên GitHub](Test%20Report%20-%20Group08/REPORT_INDEX.md)
+
 Lệnh `test:asm10` lưu báo cáo trong `test-results/asm10/<run-id>/`. Playwright in mã lượt khi bắt đầu. Lệnh `npm test` lưu báo cáo lần chạy gần nhất trong `test-results/latest/`, có thể mở bằng `npm run test:report`.
 
 | Nội dung | Tệp trong cùng mã lượt ASM10 |
@@ -94,14 +96,17 @@ Lệnh `test:asm10` lưu báo cáo trong `test-results/asm10/<run-id>/`. Playwri
 npx playwright show-report "test-results/asm10/<run-id>/html-report"
 ```
 
-Dùng cùng mã lượt khi tổng hợp Passed, Failed, Skipped và thời gian. Khi phân tích một ca Failed, đối chiếu assertion, log và ảnh trước khi xác định nguyên nhân. Khi đưa HTML lên Drive, đính kèm cả thư mục `html-report/` cùng JSON, JUnit, log và bản tổng hợp. Kết quả theo ID, full suite cục bộ và hồ sơ của từng thành viên được dẫn trong [mục lục báo cáo](Test%20Report%20-%20Group08/REPORT_INDEX.md).
+Dùng cùng mã lượt khi tổng hợp Passed, Failed, Skipped và thời gian. Khi phân tích một ca Failed, đối chiếu assertion, log và ảnh trước khi xác định nguyên nhân. Khi đưa HTML lên Drive, đính kèm cả thư mục `html-report/` cùng JSON, JUnit, log và bản tổng hợp.
 
-`screenshots/website/` chứa ảnh lúc kiểm thử. `screenshots/github/` chứa ảnh lịch sử đóng góp. Công cụ chạy và kiểm tra lại bộ cũ lần lượt là `scripts/run-group-suite.ps1` và `scripts/rerun-failed.ps1`. Log mới nằm trong `test-results/logs/` và mẫu tổng hợp lần chạy lại nằm trong [hồ sơ log](Test%20Report%20-%20Group08/logs/FLAKY_RERUN_LOG.md).
+Các ảnh có sẵn trong repository gồm ảnh lúc kiểm thử và ảnh lịch sử đóng góp. [Ảnh kiểm thử website](screenshots/website/) · [Ảnh đóng góp GitHub](screenshots/github/)
+
+Công cụ chạy và kiểm tra lại bộ cũ lần lượt là `scripts/run-group-suite.ps1` và `scripts/rerun-failed.ps1`. Log mới nằm trong `test-results/logs/`. [Mẫu tổng hợp lần chạy lại](Test%20Report%20-%20Group08/logs/FLAKY_RERUN_LOG.md)
 
 ## Tài liệu và bàn giao
 
 - Phân tích chức năng, thiết kế ca và phương án kiểm thử F01–F15. [Phân tích và thiết kế](docs/ASM10_FUNCTION_ANALYSIS.md) · [Kế hoạch automation](docs/Group08_AutomationPlan.md)
 - Tổng hợp số lượng, mức độ, tình trạng tái hiện và 5 trường hợp đại diện. [Phân tích defect nhóm](docs/ASM10_DEFECT_ANALYSIS.md)
-- Tài liệu nộp chính thức gồm các Sheet chung, Slides, Drive và repository. [Liên kết nhóm](group08.txt)
+- Tài liệu làm việc và trình bày của nhóm. [Google Sheets — Phân tích, kịch bản và testcase](https://docs.google.com/spreadsheets/d/1WYTf0Kv9sEbFEg6cAJDkyouQqcSVH--3gslo3YVPvbg/edit?usp=sharing) · [Google Sheets — Phân công và tiến độ](https://docs.google.com/spreadsheets/d/1HmWLgJCfOVUgXjfJmq-9fXf3Om0CA4pK41KKhC7dDto/edit?usp=sharing) · [Google Sheets — Danh sách defect](https://docs.google.com/spreadsheets/d/1Ijwl2mgbU_v6nsvm5Vwxjb-YKZ0LjR1D3teh2NuoOoo/edit?usp=sharing) · [Google Slides — Bài trình bày](https://docs.google.com/presentation/d/1PxLU-p-fxQHBWPXLbztjLBNkoec6HXM3E_8KpeFEFQc/edit?usp=sharing)
+- Danh sách đầy đủ các liên kết nộp bài và tài khoản thành viên. [group08.txt](group08.txt)
 
 Mỗi thành viên cập nhật phần được giao trên tài liệu chung, dùng nhánh riêng và tạo Pull Request vào `dev`. Các PR tích hợp gồm [Đức #40](https://github.com/HoangDuyTan/Group08-Software-Test/pull/40), [Giang #35](https://github.com/HoangDuyTan/Group08-Software-Test/pull/35), [Tân #39](https://github.com/HoangDuyTan/Group08-Software-Test/pull/39), [Hàn #41](https://github.com/HoangDuyTan/Group08-Software-Test/pull/41) và [Thư #43](https://github.com/HoangDuyTan/Group08-Software-Test/pull/43).
